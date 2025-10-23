@@ -12,9 +12,10 @@ A revolutionary property management platform where users naturally acquire roles
 
 ### Key Differentiators
 - **Unified Dashboard**: Single interface that adapts to user&apos;s current roles
-- **Natural Progression**: Users discover landlord capabilities through usage, not configuration
+- **Natural Progression**: Users discover landlord capabilities through usage, not configuration  
 - **Service Marketplace**: Property managers as service providers, not user roles
 - **Progressive Permissions**: Keep all acquired capabilities as you gain new roles
+- **Global-first Design**: Built with localization from day one, supporting English, Traditional Chinese, Simplified Chinese, Korean, and Japanese
 
 ---
 
@@ -46,6 +47,30 @@ A revolutionary property management platform where users naturally acquire roles
 
 ---
 
+## 🌍 Internationalization Strategy
+
+### Localization Approach
+- **Primary Language**: English (development and default)
+- **Supported Languages**: 
+  - English (en)
+  - Traditional Chinese (zh-TW)
+  - Simplified Chinese (zh-CN) 
+  - Korean (ko)
+  - Japanese (ja)
+
+### Implementation Philosophy
+- **Built-in from Foundation**: Localization considered in initial architecture decisions
+- **User Language Detection**: Automatic based on browser/device settings with manual override
+- **Content Structure**: Separation of content from UI components
+- **RTL Consideration**: Architecture ready for right-to-left languages if needed
+
+### Business Impact
+- **Market Reach**: Immediate access to major Asian property markets
+- **User Trust**: Local language support builds credibility in international markets
+- **Competitive Advantage**: Fewer property platforms offer comprehensive Asian language support
+
+---
+
 ## 🏗️ Architecture Decisions
 
 ### Critical Technical Decisions
@@ -70,9 +95,19 @@ A revolutionary property management platform where users naturally acquire roles
 - **Implementation**: Permission escalation without downgrades
 - **Benefit**: Encourages platform exploration, respects user investment
 
+#### 5. Internationalization-First Architecture ✅
+- **Decision**: Build with localization support from foundation
+- **Implementation**: i18n framework integrated early, content separation patterns
+- **Benefit**: Reduced technical debt, faster international market expansion
+
 ---
 
 ## 👥 Target Audience
+
+#### Geographic Focus
+- **Primary**: English-speaking markets (US, Canada, UK, Australia)
+- **Secondary**: Asian markets (Taiwan, Hong Kong, China, South Korea, Japan)
+- **User Base**: International property investors, expatriates, multilingual users
 
 ### Primary User Personas
 

@@ -2,16 +2,40 @@
 
 ## 🚨 **PROJECT STATUS & IMMEDIATE CONTEXT**
 
-### **Current Phase:** Week 1, Days 6-7 - MVP Foundation
-**Status:** ~70% Complete - Tenant Role Acquisition INCOMPLETE
+### **Current Phase:** Week 1, Days 6-7 - MVP Foundation  
+**Status:** ~70% Complete - **TESTING & i18n GAPS IDENTIFIED**
 
-### **URGENT: Complete Tenant Journey**
-We have landlord path working ✅ but tenant path incomplete 🚨
-- **Landlord**: Property creation → automatic role (DONE)
-- **Tenant**: Lease signing → automatic role (MISSING)
+### **CRITICAL GAPS TO ADDRESS BEFORE NEW FEATURES**
+1. **Missing Unit Tests** for existing components 🧪
+2. **Incomplete Internationalization** setup 🌍
+3. **Tenant Role Acquisition** not implemented 🚨
 
-## 🎯 **IMMEDIATE NEXT TASK**
-**Implement `lease-signing-form.tsx` and connect to tenant role acquisition**
+## 🎯 **IMMEDIATE NEXT TASKS (Priority Order)**
+
+### **PHASE 1: TESTING GAP CLOSURE** (DO FIRST)
+**Add missing unit tests for existing components:**
+- [ ] `property-search.tsx` - Search functionality tests
+- [ ] `property-card.tsx` - UI and interaction tests  
+- [ ] `property-detail.tsx` - Modal and gallery tests
+- [ ] `property-create-form.tsx` - Form validation tests
+- [ ] `contact-landlord-form.tsx` - Modal and submission tests
+- [ ] `role-acquisition.ts` - Utility function tests
+- [ ] Dashboard role-based section tests
+
+### **PHASE 2: i18n FOUNDATION** (DO SECOND)
+**Implement basic internationalization:**
+- [ ] Set up `next-intl` or chosen i18n framework
+- [ ] Create locale files structure for EN, ZH-TW, ZH-CN, KO, JA
+- [ ] Add language selector component to header
+- [ ] Implement basic text translations for existing components
+- [ ] Test language switching functionality
+
+### **PHASE 3: TENANT ACQUISITION** (DO LAST)
+**Only after testing and i18n are solid:**
+- [ ] Implement `lease-signing-form.tsx` 
+- [ ] Integrate with property detail flow
+- [ ] Connect tenant role acquisition triggers
+- [ ] Test complete prospect → tenant journey
 
 ## 🏗️ **CRITICAL ARCHITECTURE (DO NOT CHANGE)**
 
@@ -42,59 +66,63 @@ interface UserRoles {
 - **Export**: `export default function ComponentName() {}`
 - **State**: Use lazy initial state, NO `setState` in `useEffect`
 
-## ✅ **WHAT'S WORKING**
+## ✅ **WHAT'S WORKING (NEEDS TESTS)**
 
-### **Completed Components**
+### **Completed Components That Need Tests**
 - `property-search.tsx` - Search with filters
-- `property-card.tsx` - Property preview cards
+- `property-card.tsx` - Property preview cards  
 - `property-detail.tsx` - Full property view with gallery
 - `property-create-form.tsx` - Landlord property creation
 - `contact-landlord-form.tsx` - Prospect communication
 - Unified dashboard with role-based sections
-
-### **Role System Working**
 - `role-acquisition.ts` - Role logic utilities
-- Landlord acquisition on property creation ✅
-- Multi-role support working ✅
-- LocalStorage persistence (temporary)
 
-## 🚨 **WHAT'S MISSING - DO THIS FIRST**
+## 🧪 **TDD/BDD REQUIREMENTS** 
 
-### **1. Lease Signing Form** (`components/lease-signing-form.tsx`)
+### **Testing Strategy**
 ```typescript
-// NEED TO IMPLEMENT:
-interface LeaseFormData {
-  fullName: string;
-  email: string;
-  phone: string;
-  moveInDate: string;
-  leaseDuration: string;
-  agreedToTerms: boolean;
-}
+// BDD Pattern for ALL tests
+describe('Component/Feature', () => {
+  describe('When user performs action', () => {
+    it('should expected behavior', () => {
+      // Given - setup
+      // When - action  
+      // Then - assertion
+    })
+  })
+})
 ```
 
-### **2. Integrate with Property Detail**
-Add "Sign Lease" button to `property-detail.tsx` that opens lease form modal
+### **Test Coverage Goals**
+- **Critical paths**: >90% coverage
+- **Utilities**: >80% coverage  
+- **Components**: >70% coverage
+- **Overall**: >80% coverage
 
-### **3. Connect Tenant Role Acquisition**
-In `app/properties/page.tsx`, handle lease signing success:
-```typescript
-const handleLeaseSigning = (leaseData) => {
-  const newRoles = roleAcquisition.acquireTenantRole(userRoles);
-  setUserRoles(newRoles);
-  localStorage.setItem('user-roles', JSON.stringify(newRoles));
-};
+### **Testing Tools**
+- Vitest + React Testing Library
+- User Event for interactions
+- MSW for API mocking (future)
+- Coverage reporting with v8
+
+## 🌍 **i18n IMPLEMENTATION REQUIREMENTS**
+
+### **Basic Structure**
+```
+public/locales/
+  en/common.json
+  zh-TW/common.json  
+  zh-CN/common.json
+  ko/common.json
+  ja/common.json
 ```
 
-### **4. Test Complete Journey**
-Prospect → Browse → Sign Lease → Become Tenant → See "My Rentals" in dashboard
-
-## 🧪 **TDD/BDD REQUIREMENT** 
-**Write tests for every new component:**
-- Unit tests for utilities
-- Integration tests for component interactions
-- BDD patterns: Given-When-Then structure
-- Target: >70% coverage for critical paths
+### **Initial Translation Keys Needed**
+- Navigation items
+- Form labels and placeholders
+- Button texts
+- Error messages
+- Role-based section titles
 
 ## 📁 **CURRENT FILE STRUCTURE**
 ```
@@ -103,32 +131,20 @@ app/
   dashboard/properties/create/page.tsx  # Property creation
   properties/page.tsx                   # Property browsing
 components/
-  property-search.tsx
-  property-card.tsx  
-  property-detail.tsx
-  property-create-form.tsx
-  contact-landlord-form.tsx
-  # MISSING: lease-signing-form.tsx
+  property-search.tsx     ← NEEDS TESTS
+  property-card.tsx       ← NEEDS TESTS
+  property-detail.tsx     ← NEEDS TESTS  
+  property-create-form.tsx ← NEEDS TESTS
+  contact-landlord-form.tsx ← NEEDS TESTS
 lib/
-  role-acquisition.ts                   # Role logic
-  property-types.ts                     # Type definitions
-  property-mock-data.ts                 # Sample data
-  favorites-utils.ts                    # LocalStorage favorites
-```
-
-## 🔗 **KEY IMPORTS & UTILITIES**
-
-### **Role Acquisition** (already exists)
-```typescript
-import { roleAcquisition, type UserRoles } from '../../lib/role-acquisition';
-
-// Usage:
-const newRoles = roleAcquisition.acquireTenantRole(currentRoles);
-```
-
-### **Property Types** (already exists)
-```typescript
-import type { Property, SearchFilters } from '../../lib/property-types';
+  role-acquisition.ts     ← NEEDS TESTS
+  property-types.ts       ← Type definitions
+  property-mock-data.ts   ← Sample data
+  favorites-utils.ts      ← LocalStorage favorites
+tests/
+  __tests__/              ← TEST FILES GO HERE
+    components/
+    lib/
 ```
 
 ## 🛠️ **TECH STACK & QUALITY**
@@ -138,30 +154,34 @@ import type { Property, SearchFilters } from '../../lib/property-types';
 Next.js 15 + App Router
 React 19 + TypeScript 5
 Tailwind CSS 3.4
-Vitest + React Testing Library (TDD)
+Vitest + React Testing Library (USE THIS)
 ESLint + Prettier (strict enforcement)
 ```
 
-### **Quality Gates**
+### **Quality Gates** (MUST PASS)
 - TypeScript strict mode
-- ESLint compliance (no unused vars, proper apostrophes)
+- ESLint compliance 
 - kebab-case file naming
-- Export default function pattern
+- Test coverage requirements
+- i18n implementation
 
-## 🎯 **SUCCESS CRITERIA FOR COMPLETION**
+## 🎯 **SUCCESS CRITERIA FOR CONTINUATION**
 
-**Before moving to new features, verify:**
-- [ ] Lease signing form implemented and functional
-- [ ] Tenant role acquisition triggers working
-- [ ] Prospect → tenant journey tested end-to-end
-- [ ] Tests written for new functionality
-- [ ] No regression in landlord path
-- [ ] Code quality standards maintained
+**Before implementing lease signing form, verify:**
+- [ ] All existing components have unit tests
+- [ ] Test coverage >80% for critical paths
+- [ ] Basic i18n framework implemented
+- [ ] Language switching working
+- [ ] All tests passing in CI/CD
+- [ ] No regression in existing functionality
 
 ---
 
-**START NEXT CHAT BY IMPLEMENTING `lease-signing-form.tsx` AND CONNECTING TENANT ROLE ACQUISITION**
+**START NEXT CHAT BY:**
+1. **Adding missing unit tests for existing components**
+2. **Implementing basic i18n foundation**  
+3. **Only THEN proceed to lease signing form**
 
-**FOLLOW TDD/BDD - WRITE TESTS FIRST, THEN IMPLEMENT FUNCTIONALITY**
+**FOLLOW TDD/BDD - TESTS FIRST, IMPLEMENTATION SECOND**
 
 **RESPECT ARCHITECTURE DECISIONS - NO CHANGES TO ACTION-BASED ROLE SYSTEM**

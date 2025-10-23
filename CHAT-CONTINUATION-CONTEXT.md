@@ -1,4 +1,3 @@
-# PROPERTY PLATFORM - CONTINUATION CONTEXT
 **Copy and paste this ENTIRE section into your next chat**
 
 ## 🚨 **PROJECT STATUS & IMMEDIATE CONTEXT**

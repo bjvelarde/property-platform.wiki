@@ -150,6 +150,3 @@ Visitor → Prospect → [Browse Properties] → Optional Paths
 - [Development Roadmap](Development-Roadmap)
 - [Active Sprint](Active-Sprint)
 
----
-
-*Last updated: ${new Date().toLocaleDateString()}*

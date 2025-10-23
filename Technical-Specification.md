@@ -1,0 +1,353 @@
+## 🛠️ Tech Stack & Versions
+
+### Core Framework
+```typescript
+Next.js 15.0.0 + App Router
+React 19.0.0
+TypeScript 5.5.0
+Tailwind CSS 3.4.0
+```
+
+### Development & Quality
+```typescript
+Testing:
+- Vitest 2.0.0 (Unit/Integration testing)
+- React Testing Library 14.0.0
+- Playwright 1.40.0 (E2E testing)
+- @vitest/coverage-v8 (Coverage reporting)
+
+Quality:
+- ESLint 9.0.0
+- Prettier 3.0.0
+- TypeScript Strict Mode
+- Husky (Git hooks)
+
+Package Manager:
+- pnpm 9.0.0
+```
+
+### Data Layer (Current → Target)
+```typescript
+// Week 1 (Current)
+LocalStorage (temporary state)
+Mock authentication
+Static mock data
+
+// Week 2 (Target)
+Supabase (PostgreSQL)
+Drizzle ORM
+tRPC (end-to-end type safety)
+React Query (server state management)
+Supabase Auth
+```
+
+### Internationalization
+```typescript
+next-intl 3.0.0 (i18n framework)
+Supported Locales: ['en', 'zh-TW', 'zh-CN', 'ko', 'ja']
+```
+
+---
+
+## 🏗️ Architecture Decisions
+
+### File & Folder Structure
+```
+property-platform/
+├── app/                            # Next.js App Router
+│   ├── [locale]/                   # i18n routing
+│   │   ├── dashboard/
+│   │   ├── properties/
+│   │   └── page.tsx
+│   └── api/                        # API routes
+├── components/                     # Reusable components
+│   ├── ui/                         # shadcn/ui components
+│   ├── properties/                 # Property-related components
+│   └── dashboard/                  # Dashboard components
+├── lib/                            # Utilities and configurations
+│   ├── utils/                      # Pure utilities
+│   ├── validations/                # Zod schemas
+│   ├── i18n/                       # Internationalization
+│   └── api/                        # tRPC routers
+├── types/                          # TypeScript type definitions
+├── tests/                          # Test files
+│   ├── unit/                       # Unit tests
+│   ├── integration/                # Integration tests
+│   └── e2e/                        # E2E tests
+└── docs/                           # Project documentation
+```
+
+### Naming Conventions
+- **Files**: kebab-case (`property-search.tsx`, `role-acquisition.ts`)
+- **Components**: PascalCase (`PropertySearch`, `RoleAcquisition`)
+- **Functions/Variables**: camelCase (`formatPrice`, `userRoles`)
+- **Constants**: UPPER_SNAKE_CASE (`DEFAULT_PAGE_SIZE`, `USER_ROLES`)
+- **Types/Interfaces**: PascalCase (`Property`, `UserRoles`)
+
+---
+
+## 🎯 Testing Strategy (TDD/BDD)
+
+### Test Pyramid Structure
+```
+        /¯¯¯¯¯¯¯¯¯\
+       / E2E Tests \    (~10%) - Critical user journeys
+      /¯¯¯¯¯¯¯¯¯¯¯¯¯\
+     / Integration Tests \  (~20%) - Component interactions
+    /¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\
+   /     Unit Tests       \  (~70%) - Utilities, pure functions
+  /¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\
+```
+
+### Test File Organization
+```typescript
+// Mirror source structure
+src/
+  components/
+    property-search.tsx
+    __tests__/
+      property-search.test.tsx
+  lib/
+    role-acquisition.ts
+    __tests__/
+      role-acquisition.test.ts
+```
+
+### Testing Tools & Patterns
+```typescript
+// Unit Tests (Vitest + Testing Library)
+import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
+
+// Integration Tests
+import userEvent from '@testing-library/user-event'
+
+// E2E Tests (Playwright)
+import { test, expect } from '@playwright/test'
+
+// Mocking
+vi.mock('../../lib/role-acquisition')
+```
+
+### BDD Test Structure
+```typescript
+describe('Role Acquisition System', () => {
+  describe('When a user signs a lease', () => {
+    it('should automatically assign tenant role', async () => {
+      // Given: User is a prospect
+      const user = createUser({ roles: { isProspect: true, isTenant: false } })
+      
+      // When: User signs a lease
+      await user.signLease(property)
+      
+      // Then: User should have tenant role
+      expect(user.roles.isTenant).toBe(true)
+      expect(user.roles.isProspect).toBe(true) // Keep prospect role
+    })
+  })
+})
+```
+
+---
+
+## 🔐 Authentication & Authorization
+
+### Role-Based Permission System
+```typescript
+interface UserRoles {
+  isProspect: boolean  // Default for all users
+  isTenant: boolean    // Acquired via lease signing
+  isLandlord: boolean  // Acquired via property creation
+}
+
+// Permission checks
+const canManageProperties = (roles: UserRoles) => roles.isLandlord
+const canManageRentals = (roles: UserRoles) => roles.isTenant
+const canBrowseProperties = (roles: UserRoles) => roles.isProspect // Always true
+```
+
+### Route Protection Patterns
+```typescript
+// Component-level protection
+function TenantOnlySection({ userRoles, children }) {
+  if (!userRoles.isTenant) return null
+  return children
+}
+
+// Page-level protection (Middleware)
+export function middleware(request) {
+  const userRoles = getuserRoles(request)
+  if (request.nextUrl.pathname.startsWith('/dashboard/rentals') && !userRoles.isTenant) {
+    return redirect('/dashboard')
+  }
+}
+```
+
+---
+
+## 🌐 Internationalization Architecture
+
+### File Structure for i18n
+```
+public/
+  locales/
+    en/
+      common.json
+      properties.json
+      dashboard.json
+    zh-TW/
+      common.json
+      properties.json
+      dashboard.json
+    zh-CN/
+      common.json
+      properties.json
+      dashboard.json
+    ko/
+      common.json
+      properties.json
+      dashboard.json  
+    ja/
+      common.json
+      properties.json
+      dashboard.json
+```
+
+### i18n Implementation Pattern
+```typescript
+// Component usage
+import { useTranslations } from 'next-intl'
+
+function PropertyCard({ property }) {
+  const t = useTranslations('properties')
+  
+  return (
+    <div>
+      <h3>{property.title}</h3>
+      <button>{t('contactLandlord')}</button>
+      <p>{t('bedrooms', { count: property.bedrooms })}</p>
+    </div>
+  )
+}
+```
+
+---
+
+## 💾 Data Layer Architecture
+
+### Current (Week 1) - Local Storage
+```typescript
+// Temporary data persistence
+localStorage.setItem('user-roles', JSON.stringify(roles))
+localStorage.setItem('property-favorites', JSON.stringify(favorites))
+```
+
+### Target (Week 2) - Supabase + tRPC
+```typescript
+// Database Schema (Simplified)
+users (id, email, created_at)
+user_roles (id, user_id, role, acquired_at, is_active)
+properties (id, title, landlord_id, price, created_at)
+favorites (id, user_id, property_id, created_at)
+
+// tRPC Router Structure
+appRouter
+  .query('properties.list', ...)
+  .mutation('properties.create', ...)
+  .query('user.getRoles', ...)
+  .mutation('user.acquireRole', ...)
+```
+
+---
+
+## 🎨 UI/UX Specifications
+
+### Design System
+- **Primary Colors**: Blue (actions), Green (success), Purple (premium)
+- **Typography**: Inter font family
+- **Spacing**: 4px base unit (Tailwind spacing scale)
+- **Breakpoints**: Tailwind default (sm, md, lg, xl, 2xl)
+
+### Component Patterns
+```typescript
+// Consistent prop patterns
+interface BaseComponentProps {
+  className?: string
+  children?: React.ReactNode
+  'data-testid'?: string
+}
+
+// Loading states
+function PropertyGrid({ isLoading, properties }) {
+  if (isLoading) return <PropertyGridSkeleton />
+  return <div>{/* properties */}</div>
+}
+```
+
+### Accessibility Standards
+- WCAG 2.1 AA compliance
+- Keyboard navigation support
+- Screen reader friendly
+- Color contrast ratios > 4.5:1
+
+---
+
+## 🔧 Development Workflow
+
+### Git Strategy
+```bash
+# Branch naming
+feat/lease-signing-form
+fix/tenant-role-acquisition
+test/property-search-validation
+
+# Commit conventions
+feat: add lease signing form
+fix: resolve tenant role trigger issue
+test: add BDD tests for prospect journey
+docs: update technical specifications
+```
+
+### Quality Gates
+```bash
+# Pre-commit hooks
+pnpm type-check    # TypeScript validation
+pnpm lint          # ESLint checks
+pnpm test:unit     # Unit tests
+pnpm test:related  # Tests for changed files
+
+# PR Requirements
+- All tests passing
+- Code coverage maintained or improved
+- TypeScript strict compliance
+- ESLint warnings addressed
+```
+
+---
+
+## 📈 Performance Targets
+
+### Core Web Vitals
+- **LCP**: < 2.5s
+- **FID**: < 100ms  
+- **CLS**: < 0.1
+
+### Bundle Size
+- Initial load: < 100kB
+- First Contentful Paint: < 1.5s
+- Code splitting by routes and features
+
+### Caching Strategy
+- Static generation for property listings
+- ISR for property detail pages
+- Client-side caching for user-specific data
+
+---
+
+## 🔗 Related Documentation
+
+- [Project Overview](Project-Overview) - Business context and vision
+- [Active Sprint](Active-Sprint) - Current development focus
+- [User Journeys](User-Journeys) - Feature specifications and flows
+- [Development Roadmap](Development-Roadmap) - Long-term planning
+

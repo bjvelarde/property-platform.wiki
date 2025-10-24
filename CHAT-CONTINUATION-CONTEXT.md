@@ -40,10 +40,15 @@ public/locales/[lang].json with: navigation, common, property, contact, dashboar
 
 CURRENT EXISTING FILE TREE:
 app/[locale]/dashboard/page.tsx
+
 app/[locale]/dashboard/properties/create/page.tsx
+
 app/[locale]/layout.tsx
+
 app/[locale]/page.tsx
+
 app/[locale]/properties/page.tsx
+
 app/[locale]/role-selection/page.tsx
 app/[locale]/test-auth/page.tsx
 app/api/auth/[...nextauth]/route.ts

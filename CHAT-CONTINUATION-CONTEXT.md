@@ -39,7 +39,6 @@ LOCALE STRUCTURE:
 public/locales/[lang].json with: navigation, common, property, contact, dashboard, auth sections
 
 CURRENT EXISTING FILE TREE:
-$ find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.json" \) -not -path "*/node_modules/*" -not -path "*/.next/*" | grep -E '(app|components|lib|public|middleware|next.config)' | sed 's/\.\///' | sort
 app/[locale]/dashboard/page.tsx
 app/[locale]/dashboard/properties/create/page.tsx
 app/[locale]/layout.tsx

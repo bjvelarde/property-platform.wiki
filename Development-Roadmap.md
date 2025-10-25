@@ -12,9 +12,14 @@
 - [x] **Landlord Path**: Property creation → automatic landlord role
 - [x] **File Structure**: kebab-case conventions, clean architecture
 
-#### Week 1b (Current - Days 6-7): 🟡 IN PROGRESS
+#### Week 1b (Completed): ✅ DONE
+- [x] **Internationalization**: Full i18n setup with 6 languages (EN, zh-TW, zh-CN, KO, JA, HI)
+- [x] **Language Selector**: Working component with locale switching
+- [x] **SSG Prerendering**: Resolved next-intl configuration issues
+- [x] **Hydration Fixes**: Eliminated server/client mismatches
+- [x] **ESLint Compliance**: Import/order rules enforced across codebase
+- [x] **Production Build**: Validated with all locale routes
 - [ ] **Tenant Path**: Lease signing form & role acquisition
-- [ ] **Internationalization**: Basic i18n setup with 5 languages
 - [ ] **Testing Foundation**: Vitest, React Testing Library setup
 - [ ] **End-to-End Validation**: Complete user journey testing
 

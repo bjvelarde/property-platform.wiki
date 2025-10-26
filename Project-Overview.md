@@ -1,3 +1,5 @@
+# Project Overview
+
 ## 🏠 Property Management Platform
 
 ### Vision
@@ -16,6 +18,25 @@ A revolutionary property management platform where users naturally acquire roles
 - **Service Marketplace**: Property managers as service providers, not user roles
 - **Progressive Permissions**: Keep all acquired capabilities as you gain new roles
 - **Global-first Design**: Built with localization from day one, supporting English, Traditional Chinese, Simplified Chinese, Korean, and Japanese
+
+### 🎪 Launch Strategy & Initial Traction
+
+#### Property Manager Partnership Approach
+**Target Segments:**
+- Tech-forward boutique managers (50-200 properties)
+- International-focused agencies with expat expertise
+- Progressive large agencies with digital transformation goals
+
+**Incentive Structure:**
+- Founding Partner Program with 3-month free platform access
+- Reduced commission rates (5% vs industry standard 8-10%)
+- Co-development input and feature prioritization
+- Joint marketing and case study development
+
+**Success Metrics:**
+- 80% portfolio migration from pilot partners
+- 30-day reduction in vacancy rates
+- 25% increase in international tenant placements
 
 ---
 
@@ -198,3 +219,27 @@ Visitor → Prospect → [Browse Properties] → Optional Paths
 - Enterprise features for professional landlords
 - Market leadership in intuitive property management
 
+## 🚀 Go-to-Market & Funding Strategy
+
+### Phase 1: Proof-of-Concept (Current - 4 weeks)
+**Objective**: Secure Cyberport incubation funding
+- [ ] **MVP Completion**: All core role acquisition flows
+- [ ] **Demo Preparation**: Curated fake data, investor presentation
+- [ ] **Cyberport Application**: Business plan, financial projections, team profiles
+- [ ] **Initial Partnerships**: Property manager relationships
+
+### Phase 2: Market Validation (Weeks 5-12)  
+**Objective**: Prove product-market fit in Hong Kong
+- [ ] **Beta Launch**: Limited user testing with real data
+- [ ] **User Acquisition**: Targeted marketing to expat communities
+- [ ] **Feature Refinement**: Based on user feedback
+- [ ] **Seed Round Preparation**: Metrics and traction for next funding
+
+### Phase 3: Scale (Months 4-12)
+**Objective**: Regional expansion and revenue growth
+- [ ] **Full Platform Launch**: Hong Kong market
+- [ ] **Service Marketplace**: Property manager onboarding
+- [ ] **International Expansion**: Singapore, Taiwan, Japan
+- [ ] **Revenue Generation**: Marketplace fees, premium features
+
+---

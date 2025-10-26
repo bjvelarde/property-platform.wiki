@@ -19,6 +19,44 @@ A revolutionary property management platform where users naturally acquire roles
 - **Progressive Permissions**: Keep all acquired capabilities as you gain new roles
 - **Global-first Design**: Built with localization from day one, supporting English, Traditional Chinese, Simplified Chinese, Korean, and Japanese
 
+### Why Property Managers Need This Platform
+
+**For Boutique Managers (50-200 properties):**
+- **Customer Acquisition**: Qualified leads from landlords actively seeking services
+- **Operational Efficiency**: Digital tools replacing manual processes (70% faster onboarding)
+- **Competitive Edge**: Level playing field against large agencies with bigger marketing budgets
+- **International Reach**: Access to overseas landlords through multi-language platform
+
+**For Digital-First Agencies:**
+- **Modern Workflows**: Replace legacy systems with cloud-native platform
+- **Data-Driven Insights**: Portfolio analytics and market intelligence
+- **Talent Attraction**: Appeal to tech-savvy agents with modern tools
+
+**Market Differentiation:**
+- **Full Management Ecosystem**: End-to-end property management tools, not just listings
+- **Service Marketplace**: Connect landlords with vetted professional services
+- **Direct Management Option**: Landlords can self-manage or hire managers
+- **AI-Powered Platform**: Natural language search and automated guidance
+
+**Competitive Positioning:**
+- Not competing with big agencies - Empowering small/medium managers to compete effectively
+- **Cost Advantage**: HK$2,000/month platform vs. HK$50,000+ monthly marketing budgets of large agencies
+- **Niche Focus**: Serving the 80% of landlords who want professional service without big agency commissions
+
+### Legal Structure & Compliance
+
+**Pure Technology Platform Model:**
+- We provide SaaS tools to licensed property professionals
+- All transactions occur directly between licensed parties
+- Platform includes mandatory license verification for service providers
+- Clear Terms of Service defining our role as technology provider
+- Consultation with HK legal experts on Estate Agents Authority requirements
+
+**No Real Estate License Required:**
+- We don't negotiate transactions or provide professional advice
+- We don't handle client money or act as agents
+- We facilitate connections but don't participate in deals
+
 ### 🎪 Launch Strategy & Initial Traction
 
 #### Property Manager Partnership Approach
@@ -182,6 +220,11 @@ A revolutionary property management platform where users naturally acquire roles
 - **Implementation**: Data models support both provider types with clear service differentiation
 - **Benefit**: Matches real-world industry structure, enables specialized service offerings
 
+#### 8. Global Platform Schema ✅
+- **Decision**: Single unified database supporting multiple regions from launch
+- **Implementation**: `country_code`, `currency`, `preferred_language` fields with HK defaults
+- **Benefit**: Seamless expansion from HK to Singapore, Japan, etc. without schema changes
+
 ---
 
 ## 👥 Target Audience
@@ -271,9 +314,12 @@ Visitor → Prospect → [Browse Properties] → Optional Paths
 - **Referral Opportunities**: Satisfied users referring other property stakeholders
 
 ### Monetization Strategy
-1. **Service Marketplace Fees**: Percentage of manager service contracts
-2. **Premium Features**: Advanced analytics, portfolio management
-3. **Partner Integrations**: Insurance, screening services, maintenance providers
+
+1. **SaaS Subscriptions**: Tiered monthly fees (HK$500-5,000) based on portfolio size and feature tiers
+2. **Flat-Rate Pricing**: No percentage-based fees or commission structures
+3. **Value-Based Tiers**: Basic, Premium, and Enterprise plans with clear feature differentiation
+4. **Premium Feature Packages**: Advanced analytics, AI insights, automated marketing tools
+5. **Partner Ecosystem**: Integrated service marketplace with fixed referral bonuses
 
 ---
 
@@ -313,10 +359,10 @@ Visitor → Prospect → [Browse Properties] → Optional Paths
 - [ ] **Seed Round Preparation**: Metrics and traction for next funding
 
 ### Phase 3: Scale & Monetization (Months 4-12)
-**Objective**: Regional expansion and revenue growth
+**Objective:** Regional expansion and revenue growth
 - [ ] **Full Platform Launch**: Hong Kong market with 10+ property managers
 - [ ] **Service Marketplace Activation**: Premium features for partners
-- [ ] **Revenue Streams**: Marketplace fees (5%), premium features, partnership tiers
+- [ ] **Revenue Streams**: SaaS subscriptions, premium features, partnership tiers
 - [ ] **International Expansion**: Singapore, Taiwan, Japan based on HK success
 - [ ] **Platform Ecosystem**: API partnerships, integration marketplace
 

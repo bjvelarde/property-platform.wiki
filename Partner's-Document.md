@@ -32,13 +32,26 @@ A revolutionary property management platform where users naturally acquire roles
 - **Technical Advantage**: Production-ready platform with full internationalization
 - **Market Opportunity**: $XXB Hong Kong property market + international expansion
 - **Traction**: MVP foundation complete, investor demo prepared
-- **Team**: [Your background and expertise]
+- **Team**: **20+ years senior software engineering experience** - Former Lead Software Engineer at Anglo-Eastern Ship Management and Senior Web Developer at Hong Kong Disney, with expertise in building scalable cloud platforms, modern React/TypeScript applications, and enterprise systems serving millions of users.
 
 ### What We're Looking For in Partners
 - Property industry expertise and connections
 - Business development and market expansion support  
 - Strategic guidance and network access
 - Potential co-investment opportunities
+
+### Revenue Model & Business Strategy
+
+**SaaS Platform with Multiple Revenue Streams:**
+- **Property Manager Subscriptions**: Monthly fees for premium tools (HK$500-5,000/month based on portfolio size)
+- **Success Fees**: 5-10% of new client acquisitions through platform matching
+- **Premium Features**: Advanced analytics, AI insights, automated marketing
+- **Enterprise Solutions**: Custom implementations for large agencies
+
+**Target Customer Economics:**
+- **Boutique Managers (50-200 properties)**: Affordable digital tools + qualified leads
+- **Medium Agencies**: Operational efficiency + competitive differentiation  
+- **Large Enterprises**: Digital transformation + market intelligence
 
 ---
 
@@ -139,24 +152,41 @@ A revolutionary property management platform where users naturally acquire roles
 - **Progressive Permissions**: Keep all acquired capabilities as you gain new roles
 - **Global-first Design**: Built with localization from day one, supporting English, Traditional Chinese, Simplified Chinese, Korean, and Japanese
 
+### Legal Structure & Compliance
+
+**Pure Technology Platform Model:**
+- We provide SaaS tools to licensed property professionals
+- All transactions occur directly between licensed parties
+- Platform includes mandatory license verification for service providers
+- Clear Terms of Service defining our role as technology provider
+- Consultation with HK legal experts on Estate Agents Authority requirements
+
+**No Real Estate License Required:**
+- We don't negotiate transactions or provide professional advice
+- We don't handle client money or act as agents
+- We facilitate connections but don't participate in deals
+
 ### 🎪 Launch Strategy & Initial Traction
 
-#### Property Manager Partnership Approach
-**Target Segments:**
-- Tech-forward boutique managers (50-200 properties)
-- International-focused agencies with expat expertise
-- Progressive large agencies with digital transformation goals
+### Why Property Managers Need This Platform
 
-**Incentive Structure:**
-- Founding Partner Program with 3-month free platform access
-- Reduced commission rates (5% vs industry standard 8-10%)
-- Co-development input and feature prioritization
-- Joint marketing and case study development
+**For Boutique Managers (50-200 properties):**
+- **Customer Acquisition**: Qualified leads from landlords actively seeking services
+- **Operational Efficiency**: Digital tools replacing manual processes (70% faster onboarding)
+- **Competitive Edge**: Level playing field against large agencies with bigger marketing budgets
+- **International Reach**: Access to overseas landlords through multi-language platform
 
-**Success Metrics:**
-- 80% portfolio migration from pilot partners
-- 30-day reduction in vacancy rates
-- 25% increase in international tenant placements
+**For Digital-First Agencies:**
+- **Modern Workflows**: Replace legacy systems with cloud-native platform
+- **Data-Driven Insights**: Portfolio analytics and market intelligence
+- **Talent Attraction**: Appeal to tech-savvy agents with modern tools
+
+**Market Differentiation:**
+Unlike traditional listing sites that focus only on property discovery, we provide:
+- **Full Management Ecosystem**: End-to-end property management tools
+- **Service Marketplace**: Connect landlords with vetted professional services  
+- **Direct Management Option**: Landlords can self-manage or hire managers
+- **AI-Powered Platform**: Natural language search and automated guidance
 
 ---
 
@@ -265,10 +295,12 @@ Visitor → Prospect → [Browse Properties] → Optional Paths
 - **Multi-role Engagement**: Increased platform stickiness and lifetime value
 - **Referral Opportunities**: Satisfied users referring other property stakeholders
 
-### Monetization Strategy
-1. **Service Marketplace Fees**: Percentage of manager service contracts
-2. **Premium Features**: Advanced analytics, portfolio management
-3. **Partner Integrations**: Insurance, screening services, maintenance providers
+## Monetization Strategy
+1. **SaaS Subscriptions**: Tiered monthly fees for property managers (HK$500-5,000+)
+2. **Marketplace Success Fees**: 5-10% of new service contracts facilitated
+3. **Premium Features**: Advanced analytics, AI insights, automated marketing tools
+4. **Enterprise Solutions**: Custom implementations and white-label options
+5. **Partner Integrations**: Insurance, screening services, maintenance providers
 
 ---
 

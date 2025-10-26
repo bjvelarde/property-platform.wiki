@@ -272,6 +272,20 @@ const searchConfig = {
 }
 ```
 
+### Language Preference Flow
+
+**First-time Visitor Experience:**
+1. Visits platform → Sees English (default)
+2. Switches to Japanese → Uses Japanese for current session
+3. Closes browser → Returns to English default on next visit
+4. Signs up → Prompted to set permanent language preference
+
+**Registered User Experience:**
+1. Signs in → Automatically loads saved language preference  
+2. All sessions and devices respect user setting
+3. Can temporarily override via URL parameters
+4. Manages preference in user profile settings
+
 ### Content Display Strategy
 ```
 PROPERTY CONTENT HIERARCHY:

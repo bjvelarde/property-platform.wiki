@@ -91,6 +91,27 @@ A revolutionary property management platform where users naturally acquire roles
 - **User Trust**: Local language support builds credibility in international markets
 - **Competitive Advantage**: Fewer property platforms offer comprehensive Asian language support
 
+### Language Preference Strategy
+
+#### Guest Users (Default: English)
+- **Detection**: URL parameter only (`/ja`, `/ko`)
+- **Persistence**: Session-only (resets on browser close)  
+- **Storage**: No localStorage or cookies
+- **Fallback**: Always English
+- **Rationale**: Privacy-first approach, no unauthorized tracking
+
+#### Authenticated Users
+- **Detection**: User profile → URL → Browser → English
+- **Persistence**: Permanent (saved to database)
+- **Storage**: User profile + session
+- **Benefits**: Cross-device synchronization, personalized experience
+
+#### Business Benefits
+- **Privacy Compliance**: GDPR-friendly approach
+- **Conversion Optimization**: Language saving as sign-up incentive
+- **User Experience**: Clear value proposition for registration
+- **Technical Simplicity**: Reduced state management complexity
+
 ---
 
 ## 🏗️ Architecture Decisions
@@ -221,25 +242,46 @@ Visitor → Prospect → [Browse Properties] → Optional Paths
 
 ## 🚀 Go-to-Market & Funding Strategy
 
-### Phase 1: Proof-of-Concept (Current - 4 weeks)
-**Objective**: Secure Cyberport incubation funding
+### Phase 1: Proof-of-Concept & Partnerships (Current - 4 weeks)
+**Objective**: Secure Cyberport incubation funding + initial partnerships
 - [ ] **MVP Completion**: All core role acquisition flows
 - [ ] **Demo Preparation**: Curated fake data, investor presentation
 - [ ] **Cyberport Application**: Business plan, financial projections, team profiles
-- [ ] **Initial Partnerships**: Property manager relationships
+- [ ] **Property Manager Partnerships**: 2-3 pilot partners with 500+ real listings
+- [ ] **Data Migration Tools**: CSV/API import for partner portfolios
 
-### Phase 2: Market Validation (Weeks 5-12)  
+### Phase 2: Market Validation & User Acquisition (Weeks 5-12)  
 **Objective**: Prove product-market fit in Hong Kong
-- [ ] **Beta Launch**: Limited user testing with real data
-- [ ] **User Acquisition**: Targeted marketing to expat communities
-- [ ] **Feature Refinement**: Based on user feedback
+- [ ] **Beta Launch**: Limited user testing with real partner data
+- [ ] **Co-marketing Campaigns**: Joint acquisition with property managers
+- [ ] **Expat Community Targeting**: International tenant acquisition
+- [ ] **Feature Refinement**: Based on partner and user feedback
 - [ ] **Seed Round Preparation**: Metrics and traction for next funding
 
-### Phase 3: Scale (Months 4-12)
+### Phase 3: Scale & Monetization (Months 4-12)
 **Objective**: Regional expansion and revenue growth
-- [ ] **Full Platform Launch**: Hong Kong market
-- [ ] **Service Marketplace**: Property manager onboarding
-- [ ] **International Expansion**: Singapore, Taiwan, Japan
-- [ ] **Revenue Generation**: Marketplace fees, premium features
+- [ ] **Full Platform Launch**: Hong Kong market with 10+ property managers
+- [ ] **Service Marketplace Activation**: Premium features for partners
+- [ ] **Revenue Streams**: Marketplace fees (5%), premium features, partnership tiers
+- [ ] **International Expansion**: Singapore, Taiwan, Japan based on HK success
+- [ ] **Platform Ecosystem**: API partnerships, integration marketplace
+
+### 🎯 Partnership Acquisition Strategy
+**Target Segments:**
+- **Tier 1**: Tech-savvy boutique managers (50-200 properties)
+- **Tier 2**: International-focused agencies (expat expertise)  
+- **Tier 3**: Progressive large agencies (digital transformation)
+
+**Founding Partner Benefits:**
+- 3-month free platform access
+- Reduced commission rates (5% vs industry 8-10%)
+- Co-development input and feature prioritization
+- Joint marketing and case study development
+
+**Success Metrics:**
+- 80% portfolio migration from pilot partners
+- 30-day reduction in vacancy rates
+- 25% increase in international tenant placements
+- 15% service marketplace adoption
 
 ---

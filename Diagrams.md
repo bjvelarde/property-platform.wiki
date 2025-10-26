@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
     A[Visitor Lands on Platform] --> B[Prospect Browses Properties]
     B --> C1[Signs Lease → Becomes Tenant]

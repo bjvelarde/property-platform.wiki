@@ -119,6 +119,12 @@ A revolutionary property management platform where users naturally acquire roles
 - **Components**: Language selector with full locale switching capability
 - **Production Ready**: SSG prerendering validated for all locale routes
 
+### Current Implementation Status ✅
+- **Language Detection**: URL parameter priority (`/ja`, `/ko`) with browser fallback
+- **Persistence**: Session-based via URL routing (privacy-first approach)
+- **Component**: Functional language selector with full locale switching
+- **Technical**: Hydration issues resolved, ESLint compliance achieved
+
 ---
 
 ## 🏗️ Architecture Decisions

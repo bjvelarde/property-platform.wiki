@@ -157,6 +157,115 @@ describe('Role Acquisition System', () => {
   })
 })
 ```
+---
+
+## 🎨 UI/UX Specifications
+
+### Design System Foundations
+- **Primary Colors**: Blue (actions/trust), Green (success/verification), Purple (premium/partnerships)
+- **Typography**: Inter font family with international character support
+- **Spacing**: 4px base unit (Tailwind spacing scale)
+- **Breakpoints**: Tailwind default (sm, md, lg, xl, 2xl)
+
+### Trust & Verification Visual Language
+- **Verification Badges**: Color-coded (gray → blue → green) based on trust level
+- **Partnership Indicators**: Clear visual connections between partnered providers
+- **Status Indicators**: Immediate visibility of verification status across all components
+
+### Component Patterns
+```typescript
+// Consistent prop patterns with trust indicators
+interface BaseComponentProps {
+  className?: string
+  children?: React.ReactNode
+  'data-testid'?: string
+  trustLevel?: 'unverified' | 'basic' | 'verified' | 'premium'
+}
+
+// Loading states with verification context
+function PropertyGrid({ isLoading, properties, showVerificationStatus }) {
+  if (isLoading) return <PropertyGridSkeleton />
+  return (
+    <div>
+      {properties.map(property => (
+        <PropertyCard 
+          property={property}
+          showVerificationBadge={showVerificationStatus}
+        />
+      ))}
+    </div>
+  )
+}
+
+// Trust badge component
+function TrustBadge({ level, type = 'user' | 'property' | 'provider' }) {
+  const config = trustConfig[level][type]
+  return (
+    <div className={`badge ${config.color} ${config.size}`}>
+      {config.icon} {config.label}
+    </div>
+  )
+}
+```
+
+### Accessibility Standards
+- WCAG 2.1 AA compliance across all languages
+- Keyboard navigation support with international key patterns
+- Screen reader friendly with proper ARIA labels for verification status
+- Color contrast ratios > 4.5:1 for all trust indicator colors
+- RTL layout readiness for future language expansion
+
+---
+
+## 🌐 Internationalization Testing
+
+### Language-Specific Test Scenarios
+
+#### Language Switching Tests
+```typescript
+describe('Language Switching', () => {
+  it('should maintain application state when changing languages', async () => {
+    const user = userEvent.setup()
+    render(<PropertySearch />)
+    
+    // Start in English
+    expect(screen.getByText('Search Properties')).toBeInTheDocument()
+    
+    // Switch to Chinese
+    await user.click(screen.getByLabelText('Language selector'))
+    await user.click(screen.getByText('中文'))
+    
+    // Should maintain search context
+    expect(screen.getByText('搜索房源')).toBeInTheDocument()
+    expect(screen.getByTestId('search-results')).toBeInTheDocument()
+  })
+})
+```
+
+#### Localized Form Validation Tests
+```typescript
+describe('Localized Validation', () => {
+  it('should show error messages in user language', async () => {
+    const user = userEvent.setup()
+    render(<ContactForm language="ko" />)
+    
+    await user.click(screen.getByText('보내기'))
+    
+    expect(screen.getByText('메시지를 입력해주세요')).toBeInTheDocument()
+  })
+})
+```
+
+#### RTL Language Considerations (Future)
+```typescript
+describe('RTL Language Support', () => {
+  it('should adjust layout for RTL languages', () => {
+    // Future: Arabic, Hebrew support
+    const { container } = render(<Dashboard language="ar" />)
+    expect(container).toHaveStyle('direction: rtl')
+  })
+})
+```
 
 ---
 
@@ -192,8 +301,35 @@ export function middleware(request) {
   }
 }
 ```
-
 ---
+
+## 🛡️ Trust & Safety Architecture
+
+### Verification System
+```typescript
+interface TrustFramework {
+  propertyVerification: {
+    levels: ['UNVERIFIED', 'ATTESTED', 'DOCUMENT_VERIFIED', 'FULLY_VERIFIED']
+    requirements: {
+      ATTESTED: ['legal_declaration', 'address_validation']
+      DOCUMENT_VERIFIED: ['ownership_documents', 'manual_review']
+    }
+  },
+  providerVerification: {
+    types: ['PROPERTY_MANAGER', 'PROPERTY_AGENT'] 
+    restrictions: {
+      MANAGER: ['lease_signing', 'legal_advice', 'property_sales']
+      AGENT: ['ongoing_management', 'rent_collection', 'maintenance']
+    }
+  }
+}
+```
+
+### Admin Dashboard Architecture
+- **Separate admin route** (`/admin`) with role-based access
+- **Moderation hub** for content and user management
+- **Verification workflow** for service providers and partnerships
+- **Analytics dashboard** for platform health monitoring
 
 ## 🌐 Internationalization Architecture
 
@@ -241,64 +377,26 @@ function PropertyCard({ property }) {
 }
 ```
 
----
+### Implementation Patterns & Fallbacks
 
-## 💾 Data Layer Architecture
+#### Language Detection Priority
+1. User manual selection (highest priority)
+2. User profile preference (if authenticated)
+3. URL parameter persistence (current session)
+4. Browser language detection
+5. Default to English
 
-### Current (Week 1) - Local Storage
-```typescript
-// Temporary data persistence
-localStorage.setItem('user-roles', JSON.stringify(roles))
-localStorage.setItem('property-favorites', JSON.stringify(favorites))
-```
+#### Content Fallback Strategy
+**If translation missing, show:**
+1. Original content (if understandable)
+2. English fallback with translation indicator
+3. Placeholder with "Translation coming soon"
 
-### Target (Week 2) - Supabase + tRPC
-```typescript
-// Database Schema (Simplified)
-users (id, email, created_at)
-user_roles (id, user_id, role, acquired_at, is_active)
-properties (id, title, landlord_id, price, created_at)
-favorites (id, user_id, property_id, created_at)
-
-// tRPC Router Structure
-appRouter
-  .query('properties.list', ...)
-  .mutation('properties.create', ...)
-  .query('user.getRoles', ...)
-  .mutation('user.acquireRole', ...)
-```
-
----
-
-## 🎨 UI/UX Specifications
-
-### Design System
-- **Primary Colors**: Blue (actions), Green (success), Purple (premium)
-- **Typography**: Inter font family
-- **Spacing**: 4px base unit (Tailwind spacing scale)
-- **Breakpoints**: Tailwind default (sm, md, lg, xl, 2xl)
-
-### Component Patterns
-```typescript
-// Consistent prop patterns
-interface BaseComponentProps {
-  className?: string
-  children?: React.ReactNode
-  'data-testid'?: string
-}
-
-// Loading states
-function PropertyGrid({ isLoading, properties }) {
-  if (isLoading) return <PropertyGridSkeleton />
-  return <div>{/* properties */}</div>
-}
-```
-
-### Accessibility Standards
-- WCAG 2.1 AA compliance
-- Keyboard navigation support
-- Screen reader friendly
-- Color contrast ratios > 4.5:1
+#### Performance Optimizations
+- Bundle splitting by language
+- Lazy loading of translation files  
+- CDN for static locale files
+- Caching strategies per language
 
 ---
 
@@ -376,6 +474,23 @@ pnpm test:related  # Tests for changed files
 - Static generation for property listings
 - ISR for property detail pages
 - Client-side caching for user-specific data
+
+## 📊 Internationalization Success Metrics
+
+### Language Adoption & Performance
+- **Primary Metric**: % of users using non-English interfaces (> 20% target)
+- **Retention**: Do non-English users have similar retention to English users?
+- **Completion**: Conversion rates by language (should be comparable)
+
+### User Satisfaction & Support
+- **CSAT Scores**: By language group
+- **Support Tickets**: Language-related issues per 1000 users  
+- **Feature Usage**: Are international features being utilized?
+
+### Business Impact Metrics
+- **Geographic Expansion**: User growth in target regions
+- **Service Utilization**: Manager hiring across language barriers
+- **Revenue**: Premium features adoption by language group
 
 ## 🎬 Demo & Proof-of-Concept Strategy
 

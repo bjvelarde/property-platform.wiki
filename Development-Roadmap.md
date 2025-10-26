@@ -1,3 +1,5 @@
+# Development Roadmap
+
 ## 🗓️ Phase 0: MVP Foundation (Weeks 1-8) - CURRENT PHASE
 
 ### Week 1: Core Foundation & International Prospect Experience ✅ IN PROGRESS
@@ -22,6 +24,7 @@
 - [ ] **Tenant Path**: Lease signing form & role acquisition
 - [ ] **Testing Foundation**: Vitest, React Testing Library setup
 - [ ] **End-to-End Validation**: Complete user journey testing
+- [ ] **Demo Preparation**: Fake data, presentation script, investor materials
 
 #### Week 1 Success Criteria:
 - [ ] Both role acquisition paths functional and tested
@@ -59,6 +62,22 @@
 - [ ] Type-safe API layer established
 - [ ] Role-specific features fully functional
 - [ ] i18n supporting dynamic content
+
+### Week 2-3: Partnership Platform & Data Integration 🟢 UP NEXT
+**Focus:** Property manager onboarding tools and data migration
+
+#### Week 2-3 Deliverables:
+- [ ] **Partner Dashboard**: Manager-specific admin interface
+- [ ] **Data Import Pipeline**: CSV/Excel property migration tools
+- [ ] **Bulk Management**: Portfolio-level operations
+- [ ] **API Integration**: Connection to existing manager systems
+- [ ] **Partner Agreement Templates**: Legal and commercial frameworks
+
+#### Week 2-3 Success Criteria:
+- [ ] 2-3 pilot partners signed and onboarded
+- [ ] 500+ real property listings migrated to platform
+- [ ] Partner dashboard with portfolio analytics
+- [ ] Data import process under 30 minutes per 100 properties
 
 ### Week 3-4: Property Manager Marketplace & Advanced Discovery
 **Focus:** Service marketplace, intelligent search, AI features
@@ -264,6 +283,7 @@ pnpm test:unit     # Unit tests
 pnpm test:integration # Integration tests
 pnpm test:e2e      # E2E tests (critical paths)
 pnpm build         # Production build verification
+pnpm demo:check    # Demo data validation & presentation readiness
 ```
 
 ---
@@ -331,4 +351,3 @@ pnpm build         # Production build verification
 - **Scale**: Multi-region deployment, microservices architecture
 
 ---
-

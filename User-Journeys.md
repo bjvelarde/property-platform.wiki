@@ -1,3 +1,5 @@
+# User Journeys
+
 ## 👥 User Personas
 
 ### 1. The International Prospect (Alex Chen)
@@ -25,6 +27,34 @@
 - **Location**: Vancouver, serves Chinese and English-speaking clients
 - **Goals**: Grow client base, provide bilingual services
 - **Pain Points**: Fragmented client communication across language barriers
+
+## 🏢 Property Manager Journey
+
+### Scenario: Tech-forward Manager Adopts Platform
+
+#### 1. DISCOVERY & ONBOARDING
+- Receives partnership invitation with demo access
+- Attends virtual platform walkthrough
+- Signs founding partner agreement
+- Receives data migration kit and support
+
+#### 2. DATA MIGRATION
+- Uploads existing portfolio via CSV import
+- Validates property data and translations
+- Invites existing landlords to platform
+- Trains team on new workflow tools
+
+#### 3. ACTIVE PLATFORM USAGE
+- Lists new properties with multi-language support
+- Manages tenant applications and communications
+- Uses analytics to optimize portfolio performance
+- Hires additional services through marketplace
+
+#### 4. BUSINESS GROWTH
+- Expands international tenant base
+- Reduces vacancy rates through better matching
+- Increases service revenue through marketplace
+- Becomes case study for platform success
 
 ---
 
@@ -362,5 +392,34 @@ describe('Localized Validation', () => {
 - Lazy loading of translation files
 - CDN for static locale files
 - Caching strategies per language
+
+## 🎯 Investor Demo Journeys
+
+### Demo Flow Structure (10-minute presentation)
+
+**Introduction (1 min)**
+- Problem: Traditional platforms = rigid roles + language barriers
+- Solution: Action-based roles + built-in internationalization
+
+**Live Demo - User Stories (6 min)**
+1. International Prospect (Alex Chen) - 2 min
+   - zh-TW interface, property search, contact landlord
+2. Role Acquisition (Sarah Johnson) - 2 min  
+   - Lease signing → automatic tenant role
+3. Multi-role User (Mr. Wong) - 2 min
+   - Property listing → landlord role + unified dashboard
+
+**Technical Strength (2 min)**
+- Code quality, testing coverage, production readiness
+- Scalability architecture, internationalization foundation
+
+**Business Case (1 min)**
+- Market opportunity, traction, funding needs
+
+### Demo Success Metrics
+- [ ] **Technical**: Zero errors during live demo
+- [ ] **User Experience**: Smooth transitions between languages/roles  
+- [ ] **Storytelling**: Clear problem-solution narrative
+- [ ] **Investor Engagement**: Demonstrates scalable business model
 
 ---

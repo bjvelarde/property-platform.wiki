@@ -78,13 +78,11 @@ User can manually change language at any time
 ```
 
 ### Language Preference Persistence
-```
 // User language flow
 1. First visit: Use browser detection or default (en)
 2. Manual selection: Update preference in localStorage
 3. Signed-in users: Save preference to user profile
 4. All visits: Respect stored language preference
-```
 
 ### Current Implementation Status ✅
 

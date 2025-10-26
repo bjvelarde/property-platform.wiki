@@ -39,23 +39,41 @@ Built with global users in mind, supporting:
 
 ## 🚀 Current Status
 
-**Phase:** Week 1 MVP Foundation  
-**Progress:** ~85% Complete  
-**Focus:** Completing tenant role acquisition and testing foundation
+**Phase:** Week 1 MVP Foundation + Demo Preparation  
+**Progress:** ~80% Complete  
+**Focus:** Completing tenant acquisition + investor demo package
 
 ### What's Working ✅
 - Prospect property browsing experience
 - Unified adaptive dashboard
-- Landlord role acquisition (property creation)
+- Landlord role acquisition (property creation) 
 - Code quality foundation (TypeScript, ESLint, testing)
-- **Internationalization with 6 languages (EN, zh-TW, zh-CN, KO, JA, HI)**
+- **Internationalization with 6 languages**
 - **Language selector with full locale switching**
 - **Production build with SSG prerendering**
 
 ### Next Priority 🎯
 - Implement lease signing for tenant acquisition
-- Complete testing foundation (Vitest, React Testing Library)
-- End-to-end user journey validation
+- Create demo data and presentation materials
+- Prepare Cyberport application package
+- Rehearse investor pitch and demo
+
+### Demo Preparation for Investors 🎯
+- [ ] **Fake Property Data**: Curated HK listings for demo purposes
+- [ ] **Demo Mode Toggle**: Switch between sample/real data
+- [ ] **Presentation Script**: 10-minute investor demo flow
+- [ ] **Cyberport Application Package**: Business plan & financials
+
+---
+
+## 🚀 Go-to-Market & User Acquisition Strategy
+
+### Phase 1: Property Manager Partnership Program
+- [ ] **Partner Identification**: Target tech-savvy boutique managers
+- [ ] **Value Proposition Development**: Operational efficiency + revenue opportunities  
+- [ ] **Pilot Program Structure**: 3-month free tier with dedicated support
+- [ ] **Data Migration Tools**: CSV/API import for existing portfolios
+- [ ] **Co-marketing Framework**: Joint user acquisition campaigns
 
 ---
 
@@ -71,6 +89,4 @@ Developing? Check:
 - **[Testing Strategy](Technical-Specifications#testing-strategy)**
 - **[File Naming](Technical-Specifications#file-naming-conventions)**
 
-
-
-
+---

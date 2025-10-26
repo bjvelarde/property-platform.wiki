@@ -383,7 +383,6 @@ describe('Localized Validation', () => {
 1. Original content (if understandable)
 2. English fallback with translation indicator
 3. Placeholder with "Translation coming soon"
-```
 
 ### Performance Considerations
 - Bundle splitting by language

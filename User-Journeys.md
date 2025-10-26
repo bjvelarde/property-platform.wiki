@@ -78,7 +78,7 @@ User can manually change language at any time
 ```
 
 ### Language Preference Persistence
-// User language flow
+**User language flow**
 1. First visit: Use browser detection or default (en)
 2. Manual selection: Update preference in localStorage
 3. Signed-in users: Save preference to user profile
@@ -87,13 +87,12 @@ User can manually change language at any time
 ### Current Implementation Status ✅
 
 #### Working Language System
-```
-// Current implementation flow
+**Current implementation flow**
 User Visits Platform → Auto-detect Browser Language → 
 Check Supported Locales [en, zh-TW, zh-CN, ko, ja, hi] → 
 Set Initial Language → Render Application
 
-// Manual switching with full page reload
+**Manual switching with full page reload**
 Language Selector → Locale Route Change (/en → /ja) → 
 Full Application Re-render → Maintained Application State
 
@@ -116,7 +115,6 @@ Full Application Re-render → Maintained Application State
 ### Journey 1: Prospect → Tenant (International Flow)
 
 #### Scenario: Alex finds rental in preferred language
-```
 1. LANGUAGE SETUP
    - Alex visits platform (browser set to zh-TW)
    - Platform loads in Traditional Chinese automatically
@@ -140,7 +138,6 @@ Full Application Re-render → Maintained Application State
 5. ONGOING USAGE
    - All tenant features (rent payments, maintenance) in Chinese
    - Can switch languages without losing context
-```
 
 #### Acceptance Criteria (BDD Format)
 ```typescript
@@ -211,7 +208,6 @@ describe('Prospect to Landlord Journey - Cross-border', () => {
 ### Journey 3: Multi-language Tenant (Min-ji's Experience)
 
 #### Scenario: Korean student rents in English-speaking city
-```
 1. INITIAL SETUP
    - Min-ji sets platform to Korean (ko)
    - All navigation and UI in Korean
@@ -231,12 +227,10 @@ describe('Prospect to Landlord Journey - Cross-border', () => {
    - Lease summary in Korean
    - Important legal terms highlighted with explanations
    - Option to consult with Korean-speaking legal service
-```
 
 ### Journey 4: Bilingual Service Provider (Wei's Workflow)
 
 #### Scenario: Manager serves clients in multiple languages
-```
 1. PROFILE SETUP
    - Wei sets primary language to Chinese (zh-CN)
    - Indicates fluency in English and Chinese
@@ -251,7 +245,6 @@ describe('Prospect to Landlord Journey - Cross-border', () => {
    - Communication logs preserve original language
    - Automated translations for cross-language communication
    - Billing and reports in client's preferred language
-```
 
 ---
 
@@ -283,7 +276,6 @@ const searchConfig = {
 4. Manages preference in user profile settings
 
 ### Content Display Strategy
-```
 PROPERTY CONTENT HIERARCHY:
 1. Original language (as uploaded by landlord)
 2. Machine translation (Google Translate API)
@@ -294,7 +286,6 @@ USER PREFERENCE:
 1. Preferred language if available
 2. Fallback to English with translation option
 3. Indicate translation quality/source
-```
 
 ### Date, Time & Currency Formatting
 ```typescript
@@ -381,17 +372,14 @@ describe('Localized Validation', () => {
 ## 🔧 Technical Implementation Notes
 
 ### Language Detection Priority
-```typescript
 1. User manual selection (highest priority)
 2. User profile preference (if authenticated)
 3. localStorage preference (previous visit)
 4. Browser language detection
 5. Default to English
-```
 
 ### Content Fallback Strategy
-```typescript
-// If translation missing, show:
+**If translation missing, show:**
 1. Original content (if understandable)
 2. English fallback with translation indicator
 3. Placeholder with "Translation coming soon"

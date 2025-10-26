@@ -14,7 +14,7 @@
 - [x] **Landlord Path**: Property creation → automatic landlord role
 - [x] **File Structure**: kebab-case conventions, clean architecture
 
-#### Week 1b (Completed): ✅ FULLY IMPLEMENTED
+#### Week 1b (Completed): ✅ TECHNICAL FOUNDATION
 - [x] **Internationalization**: Complete i18n setup with 6 languages, locale files, routing, and language selector
 - [x] **Database Foundation**: Drizzle ORM schema, migrations, and configuration
 - [x] **API Layer**: tRPC routers, client setup, and server configuration
@@ -22,7 +22,12 @@
 - [x] **Testing Infrastructure**: Vitest config, test utilities, and component test structure
 - [x] **Code Quality Tools**: ESLint, Prettier, Husky, and lint-staged integration
 - [x] **Production Build**: Validated with all locale routes and environment checks
+
+#### Week 1c (Current Focus): 🎯 USER JOURNEY IMPLEMENTATION
+- [ ] **Prospect Browsing**: Property search, filters, cards, detail views
+- [ ] **Landlord Path**: Property creation → automatic landlord role
 - [ ] **Tenant Path**: Lease signing form & role acquisition
+- [ ] **Unified Dashboard**: Role-adaptive interface
 - [ ] **End-to-End Validation**: Complete user journey testing
 - [ ] **Demo Preparation**: Fake data, presentation script, investor materials
 
@@ -34,7 +39,7 @@
 - [x] **Testing Infrastructure**: Vitest and testing utilities configured
 - [ ] Both role acquisition paths functional and tested
 - [ ] Test coverage >70% for critical paths
-- [ ] Clean, production-ready codebase
+- [ ] Clean, production-ready codebase with user journeys
 
 ### Week 2: Database Migration & Enhanced Roles 🟢 UP NEXT
 **Focus:** Replace localStorage with Supabase, complete role system
@@ -70,12 +75,19 @@
 ### Week 2-3: Partnership Platform & Data Integration 🟢 UP NEXT
 **Focus:** Property manager onboarding tools and data migration
 
-#### Week 2-3 Deliverables:
-- [ ] **Partner Dashboard**: Manager-specific admin interface
-- [ ] **Data Import Pipeline**: CSV/Excel property migration tools
-- [ ] **Bulk Management**: Portfolio-level operations
-- [ ] **API Integration**: Connection to existing manager systems
-- [ ] **Partner Agreement Templates**: Legal and commercial frameworks
+### Week 2-3 Deliverables:
+- [ ] **Trust Framework Foundation**
+  - Property verification with legal attestation
+  - Address validation via Google Maps API
+  - Basic trust badge system
+- [ ] **Admin Dashboard MVP**
+  - Moderation queue and quick actions
+  - User and property management tools
+  - Basic platform analytics
+- [ ] **Service Provider Verification**
+  - License upload and manual review workflow
+  - Provider capability restrictions based on type
+  - Verified partnership request system
 
 #### Week 2-3 Success Criteria:
 - [ ] 2-3 pilot partners signed and onboarded
@@ -300,6 +312,10 @@ pnpm demo:check    # Demo data validation & presentation readiness
 - Property browsing & creation ✅
 - Unified dashboard ✅
 - Property manager contact list ✅
+- Basic property verification (legal attestation + address validation)
+- Admin moderation tools for content and users
+- Service provider license verification workflow
+- Trust badge system for all user types
 
 ### P1 - Core Platform (Should Have)  
 - Maintenance request system

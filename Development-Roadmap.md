@@ -24,16 +24,16 @@
 - [x] **Production Build**: Validated with all locale routes and environment checks
 
 #### Week 1c (Current Focus): 🎯 USER JOURNEY IMPLEMENTATION
-- [ ] **Prospect Browsing**: Property search, filters, cards, detail views
+- [ ] **Prospect Browsing**: Property search with geographic filtering (HK focus)
 - [ ] **Landlord Path**: Property creation → automatic landlord role
-- [ ] **Tenant Path**: Lease signing form & role acquisition
+- [ ] **Tenant Path**: Lease signing form & role acquisition  
 - [ ] **Unified Dashboard**: Role-adaptive interface
 - [ ] **End-to-End Validation**: Complete user journey testing
-- [ ] **Demo Preparation**: Fake data, presentation script, investor materials
+- [ ] **Demo Preparation**: HK property data, presentation script, investor materials
 
 #### Week 1 Success Criteria:
 - [x] **Internationalization**: Full i18n system with 6 languages implemented and tested
-- [x] **Database Foundation**: Drizzle ORM with complete schema and migrations
+- [x] **Database Foundation**: Global platform schema deployed and operational ✅
 - [x] **API Architecture**: tRPC setup with type-safe endpoints
 - [x] **Authentication**: NextAuth configuration with Supabase adapter
 - [x] **Testing Infrastructure**: Vitest and testing utilities configured

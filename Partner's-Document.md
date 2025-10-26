@@ -42,16 +42,17 @@ A revolutionary property management platform where users naturally acquire roles
 
 ### Revenue Model & Business Strategy
 
-**SaaS Platform with Multiple Revenue Streams:**
-- **Property Manager Subscriptions**: Monthly fees for premium tools (HK$500-5,000/month based on portfolio size)
-- **Success Fees**: 5-10% of new client acquisitions through platform matching
-- **Premium Features**: Advanced analytics, AI insights, automated marketing
-- **Enterprise Solutions**: Custom implementations for large agencies
+**Pure SaaS Platform - No Transaction Fees:**
+- **Property Manager Subscriptions**: Monthly fees (HK$500-5,000) based on portfolio size and feature tiers
+- **Flat-Rate Pricing**: No percentage-based fees or commission structures
+- **Value-Based Tiers**: Basic, Premium, and Enterprise plans with clear feature differentiation
+- **Legal Compliance**: Pure technology provider model avoids real estate licensing requirements
 
-**Target Customer Economics:**
-- **Boutique Managers (50-200 properties)**: Affordable digital tools + qualified leads
-- **Medium Agencies**: Operational efficiency + competitive differentiation  
-- **Large Enterprises**: Digital transformation + market intelligence
+**Customer Value Proposition:**
+- **Operational Efficiency**: Save 10-20 hours weekly on admin tasks and customer acquisition
+- **Cost Reduction**: Cut marketing and operational costs by 50%+
+- **Scalability Tools**: Manage more properties without additional staff
+- **Competitive Edge**: Enterprise-grade tools at boutique agency prices
 
 ---
 
@@ -188,6 +189,11 @@ Unlike traditional listing sites that focus only on property discovery, we provi
 - **Direct Management Option**: Landlords can self-manage or hire managers
 - **AI-Powered Platform**: Natural language search and automated guidance
 
+**Competitive Positioning:**
+- **Not competing with big agencies** - Empowering small/medium managers to compete effectively
+- **Cost Advantage**: HK$2,000/month platform vs. HK$50,000+ monthly marketing budgets of large agencies
+- **Niche Focus**: Serving the 80% of landlords who want professional service without big agency commissions
+
 ---
 
 ## 🎯 Business Objectives
@@ -296,11 +302,11 @@ Visitor → Prospect → [Browse Properties] → Optional Paths
 - **Referral Opportunities**: Satisfied users referring other property stakeholders
 
 ## Monetization Strategy
-1. **SaaS Subscriptions**: Tiered monthly fees for property managers (HK$500-5,000+)
-2. **Marketplace Success Fees**: 5-10% of new service contracts facilitated
-3. **Premium Features**: Advanced analytics, AI insights, automated marketing tools
-4. **Enterprise Solutions**: Custom implementations and white-label options
-5. **Partner Integrations**: Insurance, screening services, maintenance providers
+1. **SaaS Subscriptions**: Tiered monthly fees (HK$500-5,000) based on features and scale
+2. **Flat-Rate Platform Access**: No percentage-based fees or transaction commissions
+3. **Premium Feature Packages**: Advanced analytics, AI insights, automated marketing tools
+4. **Enterprise Solutions**: Custom implementations and white-label options for large firms
+5. **Partner Ecosystem**: Integrated service marketplace with fixed referral bonuses
 
 ---
 

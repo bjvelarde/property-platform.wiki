@@ -1,72 +1,274 @@
-# User Journeys
+# User Journeys & Personas
 
 ## 👥 User Personas
 
-### 1. The International Prospect (Alex Chen)
+### 🎯 Core Platform Users
+
+#### 1. The International Prospect (Alex Chen)
+- **Role**: Prospect → Potential Tenant
 - **Demographics**: 28-year-old software engineer, bilingual (English/Chinese)
 - **Location**: San Francisco, but frequently visits family in Taiwan
 - **Tech Comfort**: High - expects modern, multilingual digital experiences
 - **Goals**: Find rental property, comfortable using platform in preferred language
 - **Pain Points**: English-only platforms feel exclusionary, hard to share with non-English speaking family
 
-### 2. The Multi-Property Owner (Yuki Tanaka)
+#### 2. The Multi-Property Owner (Yuki Tanaka)  
+- **Role**: Prospect → Landlord → Multi-Role User
 - **Demographics**: 45-year-old property investor, Japanese expat
 - **Location**: Owns properties in US and Japan
 - **Language Preference**: Japanese primary, English professional
 - **Goals**: Manage international property portfolio, hire local managers
 - **Pain Points**: Different platforms for different countries, language barriers with local tenants
 
-### 3. The Local Renter (Min-ji Park)
+#### 3. The Local Renter (Min-ji Park)
+- **Role**: Prospect → Tenant
 - **Demographics**: 26-year-old graduate student from South Korea
 - **Location**: Studying in Toronto, limited English proficiency
 - **Goals**: Find student housing, communicate with landlord in Korean if possible
 - **Pain Points**: Difficulty understanding rental agreements in English, limited local Korean-speaking options
 
-### 4. The Professional Manager (Wei Zhang)
+### 🏢 Service Providers
+
+#### 4. The Professional Manager (Wei Zhang)
+- **Role**: Service Provider (Property Manager)
 - **Demographics**: 35-year-old property management professional
 - **Location**: Vancouver, serves Chinese and English-speaking clients
-- **Goals**: Grow client base, provide bilingual services
+- **Goals**: Grow client base, provide bilingual services, build partnerships
 - **Pain Points**: Fragmented client communication across language barriers
+- **Capabilities**: Maintenance, rent collection, tenant relations
+- **Restrictions**: Cannot execute leases, provide legal advice, conduct sales
 
-## 🏢 Property Manager Journey
+#### 5. The Transaction Specialist (Li Chen)
+- **Role**: Service Provider (Property Agent/Agency)
+- **Demographics**: 40-year-old licensed real estate agent
+- **Location**: Hong Kong, specializes in international clients
+- **Goals**: Tenant placement, lease negotiations, property sales
+- **Pain Points**: Limited ongoing management capabilities, need partner networks
+- **Capabilities**: Lease signing, tenant placement, property marketing
+- **Restrictions**: Cannot manage ongoing operations, handle security deposits
 
-### Scenario: Tech-forward Manager Adopts Platform
+### ⚙️ Platform Operations
 
-#### 1. DISCOVERY & ONBOARDING
+#### 6. The Platform Administrator
+- **Role**: System Administrator & Trust Guardian
+- **Demographics**: Founder/operator (you + wife during MVP)
+- **Location**: Platform headquarters
+- **Goals**: Maintain platform trust, verify providers, ensure quality, resolve disputes
+- **Responsibilities**: Content moderation, user verification, partnership approval, system health
+- **Tools**: Admin dashboard, moderation queue, analytics, verification workflows
+
+## 🛡️ Trust & Verification Journeys
+
+### Property Verification Journey
+1. **Legal Attestation**: Landlord certifies ownership/authority
+2. **Address Validation**: Google Maps API verification
+3. **Document Upload**: Optional ownership documents for higher trust
+4. **Trust Badge Assignment**: Progressive verification levels
+
+### Service Provider Verification Journey  
+1. **License Submission**: Upload professional licenses and certifications
+2. **Admin Review**: Manual verification of credentials and capabilities
+3. **Capability Assignment**: Feature access based on license type
+4. **Partnership Network**: Verified partnerships with complementary providers
+
+### Prospect Verification Journey
+1. **Frictionless Entry**: No verification required for browsing
+2. **Progressive Verification**: Optional verification through platform engagement
+3. **Benefit Unlock**: Priority access, faster responses, trust badges
+4. **Reputation Carryover**: Verified status transitions to tenant role
+
+## 🌐 Core User Journeys
+
+### Journey 1: Prospect → Tenant (International Flow)
+
+#### Scenario: Alex finds rental in preferred language
+1. LANGUAGE SETUP
+   - Alex visits platform (browser set to zh-TW)
+   - Platform loads in Traditional Chinese automatically
+   - Language selector visible in header
+
+2. PROPERTY DISCOVERY
+   - Browse properties with Chinese interface
+   - Search filters and labels in Traditional Chinese
+   - Property descriptions (if available in Chinese) or English with translation note
+
+3. LEASE SIGNING
+   - Contact landlord (message templates in Chinese)
+   - Lease agreement available in both English (legal) and Chinese (explanation)
+   - Sign lease flow in preferred language
+
+4. ROLE ACQUISITION
+   - Automatic tenant role assignment
+   - Welcome message in Traditional Chinese
+   - "My Rentals" section now available in dashboard
+
+5. ONGOING USAGE
+   - All tenant features (rent payments, maintenance) in Chinese
+   - Can switch languages without losing context
+
+#### Acceptance Criteria (BDD Format)
+```typescript
+describe('Prospect to Tenant Journey - International', () => {
+  describe('When a Chinese-speaking user signs a lease', () => {
+    it('should complete the entire flow in Traditional Chinese', async () => {
+      // Given: User with zh-TW browser preference
+      const user = createUser({ language: 'zh-TW' })
+      
+      // When: User completes tenant acquisition
+      await user.browseProperties()
+      await user.signLease(property)
+      
+      // Then: All interactions should be in Traditional Chinese
+      expect(ui.language).toBe('zh-TW')
+      expect(user.roles.isTenant).toBe(true)
+      expect(user.preferences.language).toBe('zh-TW')
+    })
+  })
+})
+```
+
+### Journey 2: Prospect → Landlord (Cross-border Owner)
+
+#### Scenario: Yuki lists US property from Japan
+1. LANGUAGE CONTEXT
+   - Yuki accesses platform from Japan (ja preferred)
+   - Platform loads in Japanese
+   - Can toggle to English for specific legal terms
+
+2. PROPERTY CREATION
+   - List property form in Japanese interface
+   - Address fields support international formats
+   - Currency selection (USD for US property)
+   - Legal disclaimers available in both Japanese and English
+
+3. MANAGER HIRING
+   - Browse property managers with language filters
+   - Search for Japanese-speaking managers in area
+   - Communication preferences set to Japanese
+
+4. ROLE ACQUISITION  
+   - Automatic landlord role assignment
+   - Dashboard now shows "My Properties" in Japanese
+   - Management tools localized for Japanese workflow
+
+#### Acceptance Criteria
+```typescript
+describe('Prospect to Landlord Journey - Cross-border', () => {
+  describe('When a Japanese user lists an international property', () => {
+    it('should support mixed-language content and international formats', async () => {
+      // Given: Japanese user listing US property
+      const user = createUser({ language: 'ja', location: 'JP' })
+      const property = createProperty({ location: 'US', currency: 'USD' })
+      
+      // When: User creates property listing
+      await user.createPropertyListing(property)
+      
+      // Then: Interface should handle international context
+      expect(ui.language).toBe('ja')
+      expect(property.currency).toBe('USD')
+      expect(user.roles.isLandlord).toBe(true)
+    })
+  })
+})
+```
+
+## 🏢 Service Provider Journeys
+
+### Property Manager Adoption Journey
+### **Scenario: Tech-forward Manager Adopts Platform**
+
+#### **1. DISCOVERY & ONBOARDING**
 - Receives partnership invitation with demo access
 - Attends virtual platform walkthrough
+- **Verification Step**: Submits business license and professional certifications
+- **Verification Step**: Completes legal attestation of authority to operate
 - Signs founding partner agreement
 - Receives data migration kit and support
+- **Trust Benefit**: Receives "Verified Manager" badge upon admin approval
 
-#### 2. DATA MIGRATION
+#### **2. DATA MIGRATION & SETUP**
 - Uploads existing portfolio via CSV import
+- **Verification Step**: Each property undergoes automatic address validation
+- **Verification Step**: Optionally uploads ownership documents for premium "Verified Property" badges
 - Validates property data and translations
 - Invites existing landlords to platform
 - Trains team on new workflow tools
+- **Trust Benefit**: Portfolio shows verification progress to build credibility
 
-#### 3. ACTIVE PLATFORM USAGE
+#### **3. VERIFICATION & CAPABILITY CONFIGURATION**
+- **Verification Step**: Admin reviews and approves professional licenses (24-48 hour process)
+- **Verification Step**: Platform applies capability restrictions based on license type:
+  - ✅ Can do: Maintenance coordination, rent collection, tenant communications
+  - ❌ Cannot do: Execute lease agreements, provide legal advice, conduct property sales
+- **Partnership Step**: Requests verified partnerships with complementary service providers
+- **Partnership Step**: Partnership badges displayed once mutually approved and admin-verified
+- Configures service areas and specialties with multi-language support
+
+#### **4. ACTIVE PLATFORM OPERATION**
 - Lists new properties with multi-language support
+- **Verification Step**: New listings require legal ownership attestation
+- **Verification Step**: Optional document upload for instant "Verified Property" status
 - Manages tenant applications and communications
-- Uses analytics to optimize portfolio performance
-- Hires additional services through marketplace
+- **Trust Benefit**: Verified badges increase tenant inquiry response rates
+- Uses portfolio analytics to optimize performance
+- Leverages verified partnership network for service gaps
 
-#### 4. BUSINESS GROWTH
-- Expands international tenant base
-- Reduces vacancy rates through better matching
-- Increases service revenue through marketplace
-- Becomes case study for platform success
+#### **5. BUSINESS GROWTH & SCALING**
+- Expands service offerings through verified partnerships
+- **Trust Benefit**: Verified status becomes competitive advantage for client acquisition
+- Grows international tenant base using multi-language capabilities
+- **Monetization Step**: Considers premium features for enhanced visibility and advanced analytics
+- Becomes platform success case study for future partners
+
+### **Key Verification Milestones:**
+- **Day 1**: Business license submitted, basic profile active
+- **Day 2-3**: Admin approval, "Verified Manager" badge awarded
+- **Week 1**: Portfolio migration complete, verification progress visible
+- **Week 2**: First verified partnerships established
+- **Month 1**: Full operational workflow using platform tools
+- **Month 2-3**: Premium feature consideration based on ROI
+
+### Partnership Formation Journey
+1. **Provider Discovery**: Find complementary service providers
+2. **Partnership Request**: Mutual agreement for collaboration
+3. **Admin Verification**: Review and approve partnership scope
+4. **Trust Integration**: Combined service offerings and shared reputation
+
+## ⚙️ Admin Operation Journeys
+
+### Trust & Safety Moderation Journey
+1. **Flag Review**: Investigate reported content/users
+2. **Evidence Collection**: Gather relevant information and context
+3. **Action Decision**: Suspend, remove, warn, or dismiss
+4. **Audit Trail**: Document all actions and reasoning
+
+### Service Provider Verification Journey
+1. **Application Review**: Assess license documents and credentials
+2. **Capability Mapping**: Assign appropriate feature access
+3. **Partnership Approval**: Validate and enable provider collaborations
+4. **Ongoing Compliance**: Monitor license expiration and quality
+
+## 🔄 Cross-Role Interaction Journeys
+
+### Multi-Provider Service Delivery
+1. **Landlord Requirement**: Needs both management and leasing services
+2. **Partner Matching**: Platform suggests verified partner networks
+3. **Coordinated Service**: Seamless handoff between manager and agent
+4. **Unified Experience**: Single dashboard for landlord oversight
 
 ---
 
-## 🌐 Language Selection Journey
+## 🌐 Internationalization & Language Journeys
 
-### Initial Language Detection & Selection
+### Language Selection System
+
+#### Initial Language Detection & Selection
 ```
 User Visits Platform
          ↓
 Auto-detect browser language (navigator.language)
          ↓
-Check supported languages [en, zh-TW, zh-CN, ko, ja]
+Check supported languages [en, zh-TW, zh-CN, ko, ja, hi]
          ↓
 If detected language in supported list → Set as initial language
          ↓
@@ -77,37 +279,110 @@ Show language selector in header (accessible on all pages)
 User can manually change language at any time
 ```
 
-### Language Preference Persistence
-**User language flow**
-1. First visit: Use browser detection or default (en)
-2. Manual selection: Update preference in localStorage
-3. Signed-in users: Save preference to user profile
-4. All visits: Respect stored language preference
+#### Language Preference Persistence
+**Guest Users (Privacy-First)**
+1. First visit: Browser detection or default (en)
+2. Manual selection: URL parameter persistence only
+3. Session-only: Resets on browser close
+4. Fallback: Always to English
 
-### Current Implementation Status ✅
-
-#### Working Language System
-**Current implementation flow**
-User Visits Platform → Auto-detect Browser Language → 
-Check Supported Locales [en, zh-TW, zh-CN, ko, ja, hi] → 
-Set Initial Language → Render Application
-
-**Manual switching with full page reload**
-Language Selector → Locale Route Change (/en → /ja) → 
-Full Application Re-render → Maintained Application State
-
-#### Technical Achievements
-- ✅ 6/6 languages implemented and functional
-- ✅ SSG prerendering working for all locale routes
-- ✅ Hydration errors resolved
-- ✅ ESLint import/order compliance
-- ✅ Production build validation
+**Authenticated Users**
+1. Sign-in: Load saved preference from profile
+2. Manual change: Update profile + URL
+3. Cross-device: Synchronized across all sessions
+4. Fallback chain: Profile → URL → Browser → English
 
 #### Language Detection Priority (Implemented)
-1. URL path parameter (/ja, /ko, etc.)
+1. URL path parameter (/ja, /ko, etc.) - Highest priority
 2. Manual user selection (persisted in URL)
 3. Browser language detection (navigator.language)
-4. Default to English (en)
+4. Default to English (en) - Final fallback
+
+### Implementation Status ✅
+
+#### Technical Achievements
+- ✅ **6/6 Languages**: Full implementation (en, zh-TW, zh-CN, ko, ja, hi)
+- ✅ **Dynamic Routing**: [locale] parameter with Next.js App Router
+- ✅ **SSG Prerendering**: Working for all locale routes
+- ✅ **Production Ready**: Build validation and deployment
+- ✅ **Language Selector**: Functional component with full locale switching
+- ✅ **State Management**: Application state maintained during language switches
+
+#### Architecture Features
+- **Locale Files**: JSON translation files in `public/locales/`
+- **Middleware**: next-intl routing and locale detection
+- **Component Integration**: useTranslations hook throughout application
+- **Error Handling**: Hydration issues resolved, ESLint compliance
+
+### Cross-Persona Language Scenarios
+
+#### International Prospect (Alex Chen)
+- Browser: zh-TW → Auto-loads Traditional Chinese
+- Discovers properties with Chinese interface
+- Shares listings with family in preferred language
+
+#### Multi-Property Owner (Yuki Tanaka)  
+- Primary: Japanese interface for management
+- Toggles to English for international legal documents
+- Maintains consistent experience across devices
+
+#### Service Provider (Wei Zhang)
+- Profile: Bilingual (Chinese/English) service descriptions
+- Client Communication: Responds in client's preferred language
+- Partnership Coordination: Cross-language collaboration tools
+
+### Advanced Internationalization Features
+
+#### Language-Aware Search & Discovery
+```typescript
+// Search optimization per language
+const searchConfig = {
+  en: { fuzzy: true, synonyms: ['apt', 'apartment'] },
+  zh: { characterBased: true, pinyinSupport: true },
+  ko: { hangulDecomposition: true },
+  ja: { romajiSupport: true, kanjiKanaMapping: true }
+}
+```
+
+#### Content Display & Translation Strategy
+**Property Content Hierarchy:**
+1. **Original Language**: As uploaded by landlord (highest priority)
+2. **Machine Translation**: Google Translate API (immediate fallback)
+3. **Professional Translation**: Premium service (future enhancement)
+4. **Community Translations**: Crowdsourced (long-term vision)
+
+**User Preference Handling:**
+1. Preferred language content when available
+2. English fallback with translation indicators
+3. Clear labeling of translation quality and source
+
+#### Localized Formatting Standards
+```typescript
+// Per-locale formatting configuration
+const formatters = {
+  en: { date: 'MM/DD/YYYY', currency: '$1,234.56', time: '2:30 PM' },
+  zh: { date: 'YYYY年MM月DD日', currency: '¥1,234.56', time: '14:30' },
+  ko: { date: 'YYYY년 MM월 DD일', currency: '₩1,234', time: '오후 2:30' },
+  ja: { date: 'YYYY年MM月DD日', currency: '¥1,235', time: '14時30分' },
+  hi: { date: 'DD/MM/YYYY', currency: '₹1,234', time: '14:30' }
+}
+```
+
+#### Enhanced User Experience Flows
+
+**First-time Visitor Journey:**
+1. Platform visit → English default or browser detection
+2. Language switch → Immediate interface translation
+3. Session persistence → Maintains selection during visit
+4. Browser close → Resets to detection on next visit
+5. Account creation → Opportunity to set permanent preference
+
+**Registered User Benefits:**
+1. Automatic preference loading from profile
+2. Cross-device synchronization
+3. URL parameter override capability
+4. Profile management for language settings
+
 ---
 
 ## 🎯 Core User Journeys
@@ -247,148 +522,6 @@ describe('Prospect to Landlord Journey - Cross-border', () => {
    - Billing and reports in client's preferred language
 
 ---
-
-## 🌍 Internationalization-Specific Features
-
-### Language-Aware Search
-```typescript
-// Search considerations per language
-const searchConfig = {
-  en: { fuzzy: true, synonyms: ['apt', 'apartment'] },
-  zh: { characterBased: true, pinyinSupport: true },
-  ko: { hangulDecomposition: true },
-  ja: { romajiSupport: true, kanjiKanaMapping: true }
-}
-```
-
-### Language Preference Flow
-
-**First-time Visitor Experience:**
-1. Visits platform → Sees English (default)
-2. Switches to Japanese → Uses Japanese for current session
-3. Closes browser → Returns to English default on next visit
-4. Signs up → Prompted to set permanent language preference
-
-**Registered User Experience:**
-1. Signs in → Automatically loads saved language preference  
-2. All sessions and devices respect user setting
-3. Can temporarily override via URL parameters
-4. Manages preference in user profile settings
-
-### Content Display Strategy
-PROPERTY CONTENT HIERARCHY:
-1. Original language (as uploaded by landlord)
-2. Machine translation (Google Translate API)
-3. Human translation (professional service - premium)
-4. Community translations (crowdsourced - future)
-
-USER PREFERENCE:
-1. Preferred language if available
-2. Fallback to English with translation option
-3. Indicate translation quality/source
-
-### Date, Time & Currency Formatting
-```typescript
-// Per-locale formatting
-const formatters = {
-  en: { date: 'MM/DD/YYYY', currency: '$1,234.56', time: '2:30 PM' },
-  zh: { date: 'YYYY年MM月DD日', currency: '¥1,234.56', time: '14:30' },
-  ko: { date: 'YYYY년 MM월 DD일', currency: '₩1,234', time: '오후 2:30' },
-  ja: { date: 'YYYY年MM月DD日', currency: '¥1,235', time: '14時30分' }
-}
-```
-
----
-
-## 🧪 Test Scenarios for International Journeys
-
-### Language Switching Tests
-```typescript
-describe('Language Switching', () => {
-  it('should maintain application state when changing languages', async () => {
-    const user = userEvent.setup()
-    render(<PropertySearch />)
-    
-    // Start in English
-    expect(screen.getByText('Search Properties')).toBeInTheDocument()
-    
-    // Switch to Chinese
-    await user.click(screen.getByLabelText('Language selector'))
-    await user.click(screen.getByText('中文'))
-    
-    // Should maintain search context
-    expect(screen.getByText('搜索房源')).toBeInTheDocument()
-    expect(screen.getByTestId('search-results')).toBeInTheDocument()
-  })
-})
-```
-
-### RTL Language Considerations (Future)
-```typescript
-describe('RTL Language Support', () => {
-  it('should adjust layout for RTL languages', () => {
-    // Future: Arabic, Hebrew support
-    const { container } = render(<Dashboard language="ar" />)
-    expect(container).toHaveStyle('direction: rtl')
-  })
-})
-```
-
-### Localized Form Validation
-```typescript
-describe('Localized Validation', () => {
-  it('should show error messages in user language', async () => {
-    const user = userEvent.setup()
-    render(<ContactForm language="ko" />)
-    
-    await user.click(screen.getByText('보내기'))
-    
-    expect(screen.getByText('메시지를 입력해주세요')).toBeInTheDocument()
-  })
-})
-```
-
----
-
-## 📊 Success Metrics for International Journeys
-
-### Language Adoption
-- **Primary Metric**: % of users using non-English interfaces (> 20% target)
-- **Retention**: Do non-English users have similar retention to English users?
-- **Completion**: Conversion rates by language (should be comparable)
-
-### User Satisfaction
-- **CSAT Scores**: By language group
-- **Support Tickets**: Language-related issues per 1000 users
-- **Feature Usage**: Are international features being utilized?
-
-### Business Impact
-- **Geographic Expansion**: User growth in target regions
-- **Service Utilization**: Manager hiring across language barriers
-- **Revenue**: Premium features adoption by language group
-
----
-
-## 🔧 Technical Implementation Notes
-
-### Language Detection Priority
-1. User manual selection (highest priority)
-2. User profile preference (if authenticated)
-3. localStorage preference (previous visit)
-4. Browser language detection
-5. Default to English
-
-### Content Fallback Strategy
-**If translation missing, show:**
-1. Original content (if understandable)
-2. English fallback with translation indicator
-3. Placeholder with "Translation coming soon"
-
-### Performance Considerations
-- Bundle splitting by language
-- Lazy loading of translation files
-- CDN for static locale files
-- Caching strategies per language
 
 ## 🎯 Investor Demo Journeys
 

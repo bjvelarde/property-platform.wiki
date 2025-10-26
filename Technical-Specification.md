@@ -28,19 +28,27 @@ Package Manager:
 - pnpm 9.0.0
 ```
 
-### Data Layer (Current → Target)
+### Data Layer (Progress → Next Steps)
 ```typescript
-// Week 1 (Current)
-LocalStorage (temporary state)
-Mock authentication
-Static mock data
+// Week 1 (COMPLETED ✅)
+- Database: Supabase (PostgreSQL) with global platform schema deployed
+- ORM: Drizzle ORM with migrations and schema definitions
+- API: tRPC routers and client configuration established  
+- Auth: NextAuth with Supabase adapter configured
+- State: React Query for server state management
 
-// Week 2 (Target)
-Supabase (PostgreSQL)
-Drizzle ORM
-tRPC (end-to-end type safety)
-React Query (server state management)
-Supabase Auth
+// Database Schema Features (COMPLETED ✅):
+- Multi-region support (country_code, currency fields)
+- HK-first defaults with global expansion capability
+- User language preferences
+- Geographic indexing for performance
+
+// Week 2 (NEXT PRIORITY 🎯)
+- Implement user role acquisition flows (tenant/landlord)
+- Build property search with geographic filtering
+- Create unified adaptive dashboard
+- Add demo data with HK properties
+- Implement lease signing and property creation flows
 ```
 
 ### Internationalization ✅ FULLY IMPLEMENTED

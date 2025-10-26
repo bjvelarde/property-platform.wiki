@@ -52,11 +52,12 @@ A revolutionary property management platform where users naturally acquire roles
 ### Localization Approach
 - **Primary Language**: English (development and default)
 - **Supported Languages**: 
-  - English (en)
-  - Traditional Chinese (zh-TW)
-  - Simplified Chinese (zh-CN) 
-  - Korean (ko)
-  - Japanese (ja)
+  - English (en) ✅
+  - Traditional Chinese (zh-TW) ✅
+  - Simplified Chinese (zh-CN) ✅
+  - Korean (ko) ✅
+  - Japanese (ja) ✅
+  - Hindi (hi) ✅
 
 ### Implementation Philosophy
 - **Built-in from Foundation**: Localization considered in initial architecture decisions
@@ -100,6 +101,16 @@ A revolutionary property management platform where users naturally acquire roles
 - **Implementation**: i18n framework integrated early, content separation patterns
 - **Benefit**: Reduced technical debt, faster international market expansion
 
+#### 6. Service Provider Architecture Foundation ✅
+- **Decision**: Build service provider data models for Phase 2, provide static contact list for MVP
+- **Implementation**: Static manager directory with contact info, prepared data structures for future marketplace
+- **Benefit**: Validates demand without development complexity, informs Phase 2 feature prioritization
+
+#### 7. Service Provider Type Distinction ✅
+- **Decision**: Separate Property Managers (operational) from Property Agents (transactional)
+- **Implementation**: Data models support both provider types with clear service differentiation
+- **Benefit**: Matches real-world industry structure, enables specialized service offerings
+
 ---
 
 ## 👥 Target Audience
@@ -127,9 +138,20 @@ A revolutionary property management platform where users naturally acquire roles
 - **Acquisition**: Automatic upon property listing
 
 #### 4. The Service Provider (Property Manager)
-- **Description**: Professional property management service
-- **Goals**: Find clients, manage properties, deliver services
-- **Onboarding**: Verified professional account
+- **Description**: Professional property management service focused on ongoing operations
+- **Goals**: Find long-term clients, manage property maintenance, handle tenant relations
+- **Services**: Maintenance coordination, rent collection, tenant communications, financial reporting
+- **Onboarding**: Verified professional account (Phase 2)
+- **MVP Access**: Curated contact list for landlord connections
+
+#### 5. The Transaction Specialist (Property Agent/Agency)
+- **Description**: Real estate professionals focused on property transactions
+- **Goals**: Facilitate sales/purchases, tenant placement, property listings
+- **Services**: Tenant-find services, buyer/seller representation, property marketing, negotiations
+- **Revenue Model**: Commission-based (vs. management fees)
+- **Timeline**: Transaction-focused (vs. long-term management)
+- **Onboarding**: Licensed professional verification (Phase 2+)
+- **MVP Access**: Included in curated professional contact list
 
 ---
 
@@ -176,11 +198,3 @@ Visitor → Prospect → [Browse Properties] → Optional Paths
 - Enterprise features for professional landlords
 - Market leadership in intuitive property management
 
----
-
-## 🔗 Related Resources
-
-- [Technical Specifications](Technical-Specifications)
-- [User Journeys](User-Journeys) 
-- [Development Roadmap](Development-Roadmap)
-- [Active Sprint](Active-Sprint)

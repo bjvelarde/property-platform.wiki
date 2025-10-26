@@ -1,3 +1,5 @@
+# Technical Specification
+
 ## 🛠️ Tech Stack & Versions
 
 ### Core Framework
@@ -326,6 +328,31 @@ pnpm test:related  # Tests for changed files
 - ESLint warnings addressed
 ```
 
+## 🎬 Demo Preparation Checklist
+
+### Technical Preparation
+- [ ] **Demo Data Module**: 5-7 realistic HK property listings
+- [ ] **Demo Mode Toggle**: Environment-based data switching
+- [ ] **Error Handling**: Graceful failovers for demo scenarios
+- [ ] **Performance**: Smooth animations and transitions
+
+### Content Preparation  
+- [ ] **Property Images**: High-quality HK property photos
+- [ ] **Translation Completeness**: All 6 languages for demo content
+- [ ] **Lease Templates**: Professional-looking agreement forms
+- [ ] **User Profiles**: Realistic demo user personas
+
+### Presentation Preparation
+- [ ] **Demo Script**: 10-minute timed presentation flow
+- [ ] **Backup Slides**: Technical architecture, team, financials
+- [ ] **Q&A Preparation**: Anticipated investor questions
+- [ ] **Rehearsal**: Multiple practice runs with feedback
+
+### Business Materials
+- [ ] **Executive Summary**: 1-2 page investor overview
+- [ ] **Pitch Deck**: 10-12 slide presentation
+- [ ] **Financial Projections**: 3-year revenue and expense forecasts
+- [ ] **Team Profiles**: Founder and key team member CVs
 ---
 
 ## 📈 Performance Targets
@@ -345,6 +372,44 @@ pnpm test:related  # Tests for changed files
 - ISR for property detail pages
 - Client-side caching for user-specific data
 
+## 🎬 Demo & Proof-of-Concept Strategy
+
+### Demo Data Architecture
+```
+// lib/demo-data.ts
+export const demoProperties = [
+  {
+    id: 'prop-1',
+    title: { en: 'Luxury Apartment in Central', 'zh-TW': '中環豪華公寓', ... },
+    price: 28000,
+    currency: 'HKD',
+    location: { en: 'Central, Hong Kong', 'zh-TW': '香港中環', ... },
+    features: ['Sea View', 'Gym', 'Pool'],
+    landlord: { name: 'Zhang Wei', languages: ['en', 'zh-CN'] }
+  }
+  // 5-7 diverse HK properties
+]
+
+export const useDemoData = () => {
+  const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
+  return { properties: isDemo ? demoProperties : realProperties, isDemo }
+}
+```
+
+### Demo User Journeys
+
+#### Story 1: International Prospect (Alex Chen)
+- Browser: zh-TW → Views Central apartment in Traditional Chinese
+- Action: Contacts landlord → Demonstrates cross-language communication
+
+#### Story 2: Expat Tenant (Sarah Johnson)
+- Browser: en → Filters "Pet Friendly + Near MTR"  
+- Action: Signs lease → Shows automatic tenant role acquisition
+
+#### Story 3: Local Investor (Mr. Wong)
+- Browser: zh-CN → Lists Kowloon property
+- Action: Becomes landlord → Demonstrates multi-role capabilities
+
 ## 🔄 Rating & Reputation System
 
 ### Phase 1 (Architecture)
@@ -361,5 +426,40 @@ pnpm test:related  # Tests for changed files
 - Multi-dimensional star ratings
 - Service provider ratings
 - Advanced reputation analytics
+
+## 🤝 Partnership & Integration Architecture
+
+### Property Manager API
+```typescript
+// Manager data integration endpoints
+POST /api/partners/properties/bulk-import
+GET  /api/partners/portfolio-analytics
+POST /api/partners/tenants/invite
+GET  /api/partners/performance-metrics
+```
+
+### Data Migration Framework
+```typescript
+export const dataImportConfig = {
+  supportedFormats: ['CSV', 'Excel', 'JSON', 'REST API'],
+  validation: {
+    required: ['address', 'rent', 'propertyType', 'landlordContact'],
+    autoMapping: ['location', 'amenities', 'images'],
+    translation: ['description', 'features'] // AI-powered i18n
+  },
+  batchProcessing: {
+    maxSize: 1000,
+    parallelUploads: 5,
+    progressTracking: true
+  }
+}
+```
+
+### Partner Dashboard Features
+- Portfolio performance analytics
+- Bulk property management
+- Tenant communication tools
+- Cross-language support coordination
+- Service marketplace access
 
 ---

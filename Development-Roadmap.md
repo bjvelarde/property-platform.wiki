@@ -27,8 +27,12 @@
 - [ ] **Demo Preparation**: Fake data, presentation script, investor materials
 
 #### Week 1 Success Criteria:
+- [x] **Internationalization**: Full i18n system with 6 languages implemented and tested
+- [x] **Database Foundation**: Drizzle ORM with complete schema and migrations
+- [x] **API Architecture**: tRPC setup with type-safe endpoints
+- [x] **Authentication**: NextAuth configuration with Supabase adapter
+- [x] **Testing Infrastructure**: Vitest and testing utilities configured
 - [ ] Both role acquisition paths functional and tested
-- [ ] Basic i18n working (language switcher, content structure)
 - [ ] Test coverage >70% for critical paths
 - [ ] Clean, production-ready codebase
 

@@ -43,8 +43,11 @@ Supabase Auth
 
 ### Internationalization
 ```typescript
-next-intl 3.0.0 (i18n framework)
-Supported Locales: ['en', 'zh-TW', 'zh-CN', 'ko', 'ja']
+next-intl 3.0.0 (i18n framework) ✅ IMPLEMENTED
+Supported Locales: ['en', 'zh-TW', 'zh-CN', 'ko', 'ja', 'hi'] ✅ ALL WORKING
+Middleware routing ✅ CONFIGURED
+SSG prerendering ✅ RESOLVED
+Language selector ✅ FUNCTIONAL
 ```
 
 ---
@@ -342,12 +345,21 @@ pnpm test:related  # Tests for changed files
 - ISR for property detail pages
 - Client-side caching for user-specific data
 
+## 🔄 Rating & Reputation System
+
+### Phase 1 (Architecture)
+- Data models support future rating system
+- No UI components for ratings
+- Database schema prepared for verified ratings only
+
+### Phase 2 (Recommendations)  
+- Simple 👍/👎 recommendation system
+- Double-blind, transaction-verified ratings
+- Role-specific reputation display
+
+### Phase 3 (Full System)
+- Multi-dimensional star ratings
+- Service provider ratings
+- Advanced reputation analytics
+
 ---
-
-## 🔗 Related Documentation
-
-- [Project Overview](Project-Overview) - Business context and vision
-- [Active Sprint](Active-Sprint) - Current development focus
-- [User Journeys](User-Journeys) - Feature specifications and flows
-- [Development Roadmap](Development-Roadmap) - Long-term planning
-

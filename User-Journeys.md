@@ -168,7 +168,6 @@ describe('Prospect to Tenant Journey - International', () => {
 ### Journey 2: Prospect → Landlord (Cross-border Owner)
 
 #### Scenario: Yuki lists US property from Japan
-```
 1. LANGUAGE CONTEXT
    - Yuki accesses platform from Japan (ja preferred)
    - Platform loads in Japanese
@@ -189,7 +188,6 @@ describe('Prospect to Tenant Journey - International', () => {
    - Automatic landlord role assignment
    - Dashboard now shows "My Properties" in Japanese
    - Management tools localized for Japanese workflow
-```
 
 #### Acceptance Criteria
 ```typescript

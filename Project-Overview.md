@@ -13,11 +13,59 @@ A revolutionary property management platform where users naturally acquire roles
 - All while starting as **Prospects** exploring options ❌ NOT IMPLEMENTED
 
 ### Key Differentiators
-- **Unified Dashboard**: Single interface that adapts to user&apos;s current roles
-- **Natural Progression**: Users discover landlord capabilities through usage, not configuration  
-- **Service Marketplace**: Property managers as service providers, not user roles
-- **Progressive Permissions**: Keep all acquired capabilities as you gain new roles
-- **Global-first Design**: Built with localization from day one, supporting English, Traditional Chinese, Simplified Chinese, Korean, and Japanese
+
+- **AI-Powered Search Interface** 🆕  
+  Users describe what they want in natural language — “2-bedroom near Central with sea view” — and the AI returns matched listings. No filters, no dropdowns, just intuitive conversation.  
+  - 3 free AI queries/day  
+  - Optional ad unlock for more  
+  - Voice input planned for Phase 2
+- **Unified Dashboard**  
+  A single interface that adapts to the user’s current roles (Prospect, Tenant, Landlord, or both) without switching contexts.
+- **Natural Role Progression**  
+  Users become tenants by signing leases, landlords by listing properties — no upfront role selection.
+- **Service Marketplace**  
+  Property managers and agents are onboarded as service providers, not user roles — enabling monetization without cluttering UX.
+- **Progressive Permissions**  
+  Users retain all acquired capabilities as they evolve — no role downgrades or silos.
+- **Global-First Design**  
+  Built with localization from day one, supporting 6 languages and ready for RTL expansion.
+
+---  
+
+### AI Search Experience
+
+#### 🧠 Core Concept
+Users interact with the platform using natural language — either typed or spoken — to describe what they’re looking for. The AI interprets their intent and returns matched listings, eliminating the need for dropdowns, filters, or complex search forms.
+
+> Example:  
+> “Looking for a 2-bedroom flat near Central, sea view, pet-friendly, under HK$25K.”
+
+#### 🔍 How It Works
+- Powered by **LangChain + OpenAI GPT-4**
+- Listings stored in **Supabase**, retrieved via semantic matching
+- Optional **voice input** via browser or Whisper (Phase 2)
+- Cached responses for common queries to reduce cost
+
+#### 💸 Monetization Strategy
+| Tier | Access | Monetization |
+|------|--------|--------------|
+| Free Users | 3 AI queries/day | Ad unlock for extras |
+| Ad Unlock | +2–3 queries/day | Rewarded video |
+| Premium Tier | Reserved for advanced tools | Analytics, automation (Phase 2+)
+
+#### 🔐 Privacy & Cost Control
+- No PII sent to OpenAI
+- Usage tracked via Supabase
+- Caching and fallback logic reduce API calls
+- Ad revenue partially offsets AI costs
+
+#### 📈 Business Impact
+- High engagement during active search periods
+- Differentiator from legacy platforms (28hse, Squarefoot)
+- Investor appeal through AI integration
+- Scalable model with predictable cost structure
+
+---
 
 ### Why Property Managers Need This Platform
 
@@ -76,8 +124,6 @@ A revolutionary property management platform where users naturally acquire roles
 - 30-day reduction in vacancy rates
 - 25% increase in international tenant placements
 
----
-
 ## 🎯 Business Objectives
 
 ### Primary Goals
@@ -89,20 +135,50 @@ A revolutionary property management platform where users naturally acquire roles
 ### Success Metrics
 
 #### User Experience Success
-- Low bounce rate for new signups (&lt; 30%)
-- High conversion from prospect to tenant/landlord (&gt; 25%)
-- Intuitive role discovery (user testing satisfaction &gt; 4/5)
-- High retention for multi-role users (&gt; 60% 30-day retention)
+- Low bounce rate for new signups (< 30%)
+- High conversion from prospect to tenant/landlord (> 25%)
+- Intuitive role discovery (user testing satisfaction > 4/5)
+- High retention for multi-role users (> 60% 30-day retention)
+- **AI search engagement**: Average 2–3 queries per active session 🆕
+- **Ad unlock usage**: > 20% of free users watch ads for extra queries 🆕
 
 #### Business Success  
-- Active service marketplace usage (&gt; 15% of landlords hiring managers)
-- Platform revenue from service fees (target: 5-10% of transaction volume)
-- User lifetime value increase for multi-role users (2-3x single-role users)
+- Active service marketplace usage (> 15% of landlords hiring managers)
+- Platform revenue from service fees (target: 5–10% of transaction volume)
+- User lifetime value increase for multi-role users (2–3x single-role users)
+- **AI feature cost offset**: Ad revenue covers 30–50% of AI query costs 🆕
 
 #### Technical Success
 - Smooth role acquisition triggers (zero user confusion)
-- Dynamic UI adapting to user state (&lt; 100ms role-based updates)
+- Dynamic UI adapting to user state (< 100ms role-based updates)
 - Scalable permission system (supporting 10k+ concurrent users)
+- **AI query tracking**: Supabase-based usage counters and caching 🆕
+
+## 💰 Monetization Strategy
+
+### 🧠 AI-Powered Search (Freemium Model)
+- **Free users** get 3 AI queries per day
+- **Optional ad unlock** grants +2–3 extra queries via rewarded video
+- **Premium tier** reserved for future tools (e.g., analytics, automation)
+
+### 📺 Ad-Based Cost Offset
+- Rewarded video ads shown after daily limit is reached
+- Each ad view unlocks additional AI usage
+- Ad revenue partially offsets OpenAI API costs
+- Cached responses reduce repeat API calls
+
+### 🧱 Future Premium Features (Phase 2+)
+- Smart pricing suggestions for landlords
+- Lease automation and renewal workflows
+- Portfolio analytics for multi-property owners
+- Priority support and early access to new tools
+
+### 📊 Revenue Streams
+| Source | Description |
+|--------|-------------|
+| **Ad Revenue** | From free users watching rewarded videos to unlock AI |
+| **Service Marketplace Fees** | Commission from property managers and agents |
+| **Premium Subscriptions** | For advanced tools and automation (future) |
 
 ### Trust & Safety Objectives
 **User Confidence**
@@ -178,6 +254,23 @@ A revolutionary property management platform where users naturally acquire roles
 - **Persistence**: Session-based via URL routing (privacy-first approach)
 - **Component**: Functional language selector with full locale switching
 - **Technical**: Hydration issues resolved, ESLint compliance achieved
+
+### 🌐 Language & UX
+- Platform supports 6 languages at launch (EN, ZH, ES, FR, PT, HI)
+- RTL support planned for Arabic and Hebrew
+- AI search prompts localized via LangChain templates
+- Listings tagged with language metadata for better matching
+
+### 💸 Monetization Across Markets 🆕
+- Ad unlock model works globally via region-specific ad networks
+- AI query limits and unlocks are language-agnostic
+- Premium tier pricing can be localized per market
+- Supabase usage tracking supports multi-region deployment
+
+### 🧠 AI Adaptability 🆕
+- LangChain prompt templates support multilingual input/output
+- Semantic search works across languages using vector embeddings
+- Cached responses tuned per region to reduce latency and cost
 
 ---
 
@@ -296,16 +389,55 @@ A revolutionary property management platform where users naturally acquire roles
 
 ## 🚀 Growth Strategy
 
-### User Acquisition Funnel
+### 🧭 User Acquisition Funnel
+```mermaid
+graph TD
+  A[Visitor] --> B[Prospect]
+  B --> C[Describe rental needs via AI prompt]
+  C --> D[Receive matched listings]
+  D --> E[Contact landlord or manager]
+  E --> F[Sign lease]
+  F --> G[Tenant Role Acquired]
+
+  B --> H[List Property]
+  H --> I[Submit listing]
+  I --> J[Landlord Role Acquired]
+
+  G --> K[My Rentals]
+  J --> L[My Properties]
 ```
-Visitor → Prospect → [Browse Properties] → Optional Paths
-     ↓                      ↓
-   "Find Rental"        "List Property"
-     ↓                      ↓
-  Tenant Role           Landlord Role
-     ↓                      ↓
-[My Rentals]           [My Properties]
+
+### 🔍 AI Search Engagement Flow
+```mermaid
+graph TD
+  A[User enters AI prompt] --> B[Query sent to LangChain]
+  B --> C[Retrieve listings from Supabase]
+  C --> D[Send context to OpenAI]
+  D --> E[Return matched listings]
+
+  E --> F{Daily limit reached?}
+  F -->|No| G[Continue using AI]
+  F -->|Yes| H[Watch Ad to unlock more]
+  F -->|Upgrade| I[Premium Tier Access (future)]
 ```
+
+### 🧲 AI-Driven Engagement Funnel 🆕
+- Natural language search lowers friction for prospects
+- Conversational UX increases session depth and satisfaction
+- Ad unlock model incentivizes repeat usage without upfront cost
+- Cached responses reduce latency and cost
+
+### 📈 Monetization Enhancements 🆕
+- Free users: 3 AI queries/day
+- Optional ad unlock: +2–3 queries/day via rewarded video
+- Premium tier reserved for advanced tools (analytics, automation)
+- AI usage tracked via Supabase for cost control and insights
+
+### 📊 Success Metrics (AI & Engagement) 🆕
+- > 2 AI queries/session for active users
+- > 20% ad unlock conversion rate among free users
+- > 30% of AI query costs offset by ad revenue
+- > 50% of prospects engage with AI search during first session
 
 ### Network Effects
 - **Tenants becoming Landlords**: Natural progression as users build wealth

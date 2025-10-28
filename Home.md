@@ -1,5 +1,20 @@
 # Property Management Platform
 
+## 📘 Executive Summary
+
+This project reimagines property search and management through a unified, AI-powered platform. Instead of dropdowns and filters, users describe what they want in natural language — and the system returns matched listings instantly. Whether you're a prospect, tenant, landlord, or manager, the platform adapts to your role dynamically, offering a seamless experience across the rental lifecycle.
+
+Key innovations include:
+- **AI-powered search** with 3 free queries/day and ad unlocks for extras
+- **Role acquisition through action**, not selection — users become tenants by signing leases, landlords by listing properties
+- **Service marketplace** for property managers and agents
+- **Supabase backend** with LangChain + OpenAI integration
+- **Global-first design** with multilingual support and scalable monetization
+
+The monetization strategy is lean and scalable: ad unlocks offset AI costs, while premium tiers are reserved for high-value tools like analytics and automation. This approach keeps the platform accessible while supporting sustainable growth.
+
+---
+
 ## 🏠 Welcome to Property Platform
 
 A revolutionary property management platform where users naturally acquire roles through their actions rather than upfront decisions. Built with international users in mind from day one.

@@ -102,6 +102,25 @@ property-platform/
 - **Constants**: UPPER_SNAKE_CASE (`DEFAULT_PAGE_SIZE`, `USER_ROLES`)
 - **Types/Interfaces**: PascalCase (`Property`, `UserRoles`)
 
+### 🧠 AI Integration Layer 🆕
+- Uses **LangChain** to orchestrate prompt flow, retrieval, and context injection
+- Connects to **OpenAI GPT-4 API** for natural language understanding and response generation
+- Retrieval-Augmented Generation (RAG) powered by **Supabase** as the vector store
+- Cached responses for common queries to reduce latency and cost
+
+### 🔐 Privacy & Cost Control 🆕
+- No personally identifiable information (PII) sent to OpenAI
+- Supabase tracks per-user AI query usage
+- Daily query limits enforced via row counters
+- Ad unlock flow triggers additional query credits
+- Premium tier reserved for future advanced tools (not required for AI search)
+
+### 🧱 Core Stack Recap (unchanged)
+- Frontend: Next.js + Tailwind
+- Backend: Supabase (PostgreSQL, Auth, Storage)
+- AI Layer: LangChain + OpenAI
+- Hosting: Vercel
+
 ---
 
 ## 🎯 Testing Strategy (TDD/BDD)

@@ -418,7 +418,7 @@ graph TD
   E --> F{Daily limit reached?}
   F -->|No| G[Continue using AI]
   F -->|Yes| H[Watch Ad to unlock more]
-  F -->|Upgrade| I[Premium Tier Access (future)]
+  F -->|Upgrade| I[Premium Tier Access \(future\)]
 ```
 
 ### 🧲 AI-Driven Engagement Funnel 🆕

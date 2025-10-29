@@ -147,6 +147,9 @@ Users interact with the platform using natural language — either typed or spok
 - Platform revenue from service fees (target: 5–10% of transaction volume)
 - User lifetime value increase for multi-role users (2–3x single-role users)
 - **AI feature cost offset**: Ad revenue covers 30–50% of AI query costs 🆕
+- Referral fee revenue from verified hires (target: HK$300–HK$500 per hire)
+- SaaS subscription adoption among service providers (target: 30% conversion from free tier)
+- Premium AI bundle uptake (target: 10% of active users)
 
 #### Technical Success
 - Smooth role acquisition triggers (zero user confusion)
@@ -180,6 +183,22 @@ Users interact with the platform using natural language — either typed or spok
 | **Service Marketplace Fees** | Commission from property managers and agents |
 | **Premium Subscriptions** | For advanced tools and automation (future) |
 
+### 🧲 Referral Fee Model
+- **Flat-rate referral fees** for successful service provider connections (e.g., HK$300–HK$500 per verified hire)
+- No commission-based pricing — platform facilitates connections, not transactions
+- Compliant with HK regulations (no property-agent license required)
+
+### 🧱 SaaS Subscription Tiers (Phase 2+)
+| Tier | Price | Features |
+|------|-------|----------|
+| Basic | HK$0 | List properties, receive inquiries |
+| Pro | HK$500/mo | Analytics, priority placement, service marketplace |
+| Enterprise | HK$2,000/mo | Portfolio tools, team accounts, API access |
+
+### 🎁 Premium AI Bundles
+- Microtransaction model: HK$8–HK$28 for 10–50 extra AI queries
+- Ideal for high-engagement users without requiring subscriptions
+
 ### Trust & Safety Objectives
 **User Confidence**
 - 90% of users feel platform is trustworthy (user surveys)
@@ -190,11 +209,13 @@ Users interact with the platform using natural language — either typed or spok
 - 100% service provider license validation
 - Clear capability boundaries enforced
 - Audit trails for all admin actions
+- Referral fee model avoids commission-based licensing requirements; platform facilitates connections only, not transactions
 
 **Business Impact**  
 - 25% higher engagement from verified users
 - 40% premium feature adoption from verified providers
 - 15% revenue from partnership featured placements
+- Service provider monetization risk mitigated through referral-first model; SaaS subscriptions introduced only after lead quality is validated
 
 ---
 
@@ -374,6 +395,9 @@ Users interact with the platform using natural language — either typed or spok
 - License validation with jurisdictional compliance
 - Freemium model: Free basic verification → Paid business features
 - Capability restrictions based on professional licensing
+- Referral fee model does not require property-agent licensing
+- Platform facilitates connections only — no negotiation or representation
+- Terms of Service clearly define platform as a technology provider
 
 **Prospect Verification**
 - No upfront verification barriers
@@ -498,6 +522,9 @@ graph TD
 - [ ] **Revenue Streams**: SaaS subscriptions, premium features, partnership tiers
 - [ ] **International Expansion**: Singapore, Taiwan, Japan based on HK success
 - [ ] **Platform Ecosystem**: API partnerships, integration marketplace
+- [ ] **Referral Fee Activation**: Flat-rate fees for verified service provider connections
+- [ ] **SaaS Subscription Launch**: Tiered pricing for service providers and landlords
+- [ ] **Premium AI Bundle Rollout**: Microtransaction model for high-engagement users
 
 ### 🎯 Partnership Acquisition Strategy
 **Target Segments:**
@@ -518,3 +545,4 @@ graph TD
 - 15% service marketplace adoption
 
 ---
+

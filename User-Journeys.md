@@ -552,4 +552,78 @@ describe('Prospect to Landlord Journey - Cross-border', () => {
 - [ ] **Storytelling**: Clear problem-solution narrative
 - [ ] **Investor Engagement**: Demonstrates scalable business model
 
+## 🎯 Journey Diagrams
+
+### 1. **Role Acquisition Flowchart**
+- Show how users transition between roles:
+  ```mermaid
+  graph TD
+    A[Prospect] --> B[Signs Lease → Tenant]
+    A --> C[Lists Property → Landlord]
+    B --> D[Also Lists → Multi-role]
+    C --> E[Also Signs → Multi-role]
+  ```
+- This helps visualize your “action-based role system” philosophy.
+
+---
+
+### 2. **Persona-Based Journey Maps**
+For each persona (e.g. Prospect, Tenant, Landlord, Manager), you could illustrate:
+
+- Entry point
+- Key actions
+- Role transition triggers
+- AI search touchpoints
+
+Example for a **Prospect**:
+```mermaid
+graph TD
+  A[Prospect visits platform] --> B[Uses AI search]
+  B --> C[Finds listing]
+  C --> D[Signs lease]
+  D --> E[Becomes Tenant]
+```
+
+---
+
+### 3. **Multi-Role User Lifecycle**
+- Show how a user evolves over time:
+  ```mermaid
+  graph TD
+    A[Prospect] --> B[Tenant]
+    B --> C[Landlord]
+    C --> D[Multi-role]
+    D --> E[Uses service marketplace]
+  ```
+
+---
+
+### 4. **AI Search Touchpoint Overlay**
+```mermaid
+flowchart TD
+  subgraph Prospect
+    P1[Visits platform]
+    P2[Uses AI search to find listings]
+  end
+
+  subgraph Tenant
+    T1[Reviews lease terms]
+    T2[Uses AI to ask about clauses]
+  end
+
+  subgraph Landlord
+    L1[Creates listing]
+    L2[Uses AI to optimize description]
+  end
+
+  subgraph Manager
+    M1[Views portfolio dashboard]
+    M2[Uses AI for insights]
+  end
+
+  P2 --> T2
+  T2 --> L2
+  L2 --> M2
+
+```
 ---

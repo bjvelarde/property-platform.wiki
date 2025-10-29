@@ -11,7 +11,7 @@ Key innovations include:
 - **Supabase backend** with LangChain + OpenAI integration
 - **Global-first design** with multilingual support and scalable monetization
 
-The monetization strategy is lean and scalable: ad unlocks offset AI costs, while premium tiers are reserved for high-value tools like analytics and automation. This approach keeps the platform accessible while supporting sustainable growth.
+The monetization strategy is lean and scalable: ad unlocks offset AI costs, referral fees monetize service connections, and premium tiers (including SaaS subscriptions and AI bundles) support high-value users. This approach keeps the platform accessible while supporting sustainable growth.
 
 ---
 
@@ -49,6 +49,20 @@ Built with global users in mind, supporting:
 
 ### User Experience
 - **[User Journeys](User-Journeys)** - Detailed user flows, personas, international scenarios
+- **[Issue Reporting & Resolution](User-Journeys#issue-reporting)** – Ticketing system for tenants to report property issues, with status tracking, escalation logic, and optional anonymity. Integrated with service provider routing for landlords who delegate management.
+
+### 🛠️ Issue Reporting & Resolution
+
+To address common tenant concerns around reporting property issues — especially in cases where landlords are unresponsive or unfriendly — the platform includes a structured ticketing system:
+
+- **Ticket Submission**: Tenants can report issues (e.g., broken heater, plumbing) via a guided form with optional photo/video upload.
+- **Status Tracking**: Each ticket includes timestamps, status updates, and resolution logs.
+- **Escalation Logic**: If no response is received within a defined timeframe, the issue is escalated to platform support or routed to a designated service provider.
+- **Anonymity Option**: Tenants can choose to submit feedback anonymously to reduce fear of retaliation.
+- **Service Routing**: Landlords who opt out of direct management can assign a verified property manager to handle tenant issues.
+- **Review & Reputation System**: After resolution, tenants rate responsiveness and professionalism. Ratings contribute to landlord/manager visibility and trust scores.
+
+This system ensures accountability, transparency, and a safer experience for tenants — while giving landlords flexibility to delegate responsibilities.
 
 ---
 
@@ -70,6 +84,8 @@ Built with global users in mind, supporting:
 - **Testing Infrastructure**: Vitest, React Testing Library with test utilities ✅
 - **Code Quality**: ESLint, Prettier, TypeScript strict mode enforced ✅
 - **Technical foundation complete** - Ready for user journey implementation
+- Ticketing system architecture scoped and schema drafted (Supabase + role-based routing)
+
 
 ### What's NOT Implemented Yet ❌
 - Prospect property browsing experience
@@ -77,6 +93,8 @@ Built with global users in mind, supporting:
 - Landlord role acquisition (property creation)
 - Tenant role acquisition (lease signing)
 - Any user journey flows or UI components
+- Tenant issue reporting system (ticketing flow with escalation and feedback)
+
 
 ### Next Priority 🎯
 - Implement prospect property browsing experience
@@ -84,6 +102,9 @@ Built with global users in mind, supporting:
 - Create property listing flow for landlord acquisition
 - Implement lease signing for tenant acquisition
 - Create demo data and presentation materials
+- Design and implement tenant issue reporting system
+- Build feedback and rating mechanism for service providers and landlords
+
 
 ### Demo Preparation for Investors 🎯
 - [ ] **Fake Property Data**: Curated HK listings for demo purposes
@@ -117,3 +138,4 @@ Developing? Check:
 - **[File Naming](Technical-Specifications#file-naming-conventions)**
 
 ---
+

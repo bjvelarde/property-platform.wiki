@@ -567,26 +567,51 @@ describe('Prospect to Landlord Journey - Cross-border', () => {
 
 ---
 
-### 2. **Persona-Based Journey Maps**
-For each persona (e.g. Prospect, Tenant, Landlord, Manager), you could illustrate:
-
-- Entry point
-- Key actions
-- Role transition triggers
-- AI search touchpoints
-
-Example for a **Prospect**:
+### 2. **Prospect Journey**
 ```mermaid
 graph TD
-  A[Prospect visits platform] --> B[Uses AI search]
-  B --> C[Finds listing]
-  C --> D[Signs lease]
+  A[Prospect visits platform] --> B[Uses AI search to explore listings]
+  B --> C[Finds a suitable property]
+  C --> D[Initiates lease signing]
   D --> E[Becomes Tenant]
+
+```
+
+### 3. **Tenant Journey**
+```mermaid
+graph TD
+  A[Tenant logs in] --> B[Views active lease]
+  B --> C[Submits service request]
+  C --> D[Uses AI to ask about lease terms]
+  D --> E[Considers listing own property]
+  E --> F[Creates listing → Becomes Multi-role]
+
+```
+
+### 4. **Landlord Journey**
+```mermaid
+graph TD
+  A[Landlord logs in] --> B[Creates property listing]
+  B --> C[Uses AI to optimize description]
+  C --> D[Manages tenant applications]
+  D --> E[Signs lease with tenant]
+  E --> F[Uses service marketplace]
+
+```
+
+### 5. **Manager Journey**
+```mermaid
+graph TD
+  A[Manager accesses dashboard] --> B[Views portfolio analytics]
+  B --> C[Uses AI for insights]
+  C --> D[Responds to service requests]
+  D --> E[Coordinates with landlords and tenants]
+
 ```
 
 ---
 
-### 3. **Multi-Role User Lifecycle**
+### 6. **Multi-Role User Lifecycle**
 - Show how a user evolves over time:
   ```mermaid
   graph TD
@@ -598,7 +623,7 @@ graph TD
 
 ---
 
-### 4. **AI Search Touchpoint Overlay**
+### 7. **AI Search Touchpoint Overlay**
 ```mermaid
 flowchart TD
   subgraph Prospect

@@ -47,6 +47,42 @@
 - **Capabilities**: Lease signing, tenant placement, property marketing
 - **Restrictions**: Cannot manage ongoing operations, handle security deposits
 
+---
+
+### 🛠️ Tenant Issue Reporting & Resolution Journey
+
+To address the common hesitation tenants feel when reporting property issues — especially with unresponsive or unfriendly landlords — the platform introduces a structured, transparent issue resolution flow:
+
+#### Step-by-Step Journey:
+1. **Tenant Submits Issue**  
+   - Via guided form with optional photo/video upload  
+   - Examples: “Broken heater in bedroom”, “Leaky faucet in kitchen”
+
+2. **Ticket Created & Tracked**  
+   - Timestamped, status-tagged, and visible in tenant dashboard  
+   - Statuses: Received → In Progress → Resolved
+
+3. **Routing Logic**  
+   - If landlord is managing directly, ticket goes to them  
+   - If landlord has delegated to a manager, ticket is routed to that provider  
+   - Escalation triggers if no response within X days
+
+4. **Resolution & Feedback**  
+   - Tenant rates responsiveness and professionalism  
+   - Ratings contribute to landlord/manager reputation score
+
+5. **Reputation Consequences**  
+   - Poorly rated providers may lose visibility in search results  
+   - High-rated managers gain priority placement in the marketplace
+
+#### Strategic Benefits:
+- Tenants feel safe and heard  
+- Landlords can delegate without losing control  
+- Managers gain operational clarity and performance visibility  
+- Platform builds trust through transparency and accountability
+
+---
+
 ### ⚙️ Platform Operations
 
 #### 6. The Platform Administrator
@@ -562,7 +598,6 @@ describe('Prospect to Landlord Journey - Cross-border', () => {
     B --> D[Also Lists → Multi-role]
     C --> E[Also Signs → Multi-role]
   ```
-
 ---
 
 ### 2. **Prospect Journey**

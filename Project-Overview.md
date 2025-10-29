@@ -32,38 +32,35 @@ A revolutionary property management platform where users naturally acquire roles
 
 ---  
 
-### AI Search Experience
+### 🧠 AI Search Experience (MVP)
 
-#### 🧠 Core Concept
-Users interact with the platform using natural language — either typed or spoken — to describe what they’re looking for. The AI interprets their intent and returns matched listings, eliminating the need for dropdowns, filters, or complex search forms.
+#### 🔍 Dual Search Modes
+The platform supports two search modes during MVP:
 
-> Example:  
-> “Looking for a 2-bedroom flat near Central, sea view, pet-friendly, under HK$25K.”
+| Mode | Description | Access |
+|------|-------------|--------|
+| **Traditional Search** | Filter-based search (location, price, bedrooms, etc.) | Default for all users |
+| **AI Search** | Natural language input interpreted by LangChain + OpenAI | Limited to 3–5 queries/day |
 
-#### 🔍 How It Works
-- Powered by **LangChain + OpenAI GPT-4**
-- Listings stored in **Supabase**, retrieved via semantic matching
-- Optional **voice input** via browser or Whisper (Phase 2)
-- Cached responses for common queries to reduce cost
+#### 🧲 CTA Strategy
+To encourage AI adoption, the platform includes contextual prompts:
 
-#### 💸 Monetization Strategy
-| Tier | Access | Monetization |
-|------|--------|--------------|
-| Free Users | 3 AI queries/day | Ad unlock for extras |
-| Ad Unlock | +2–3 queries/day | Rewarded video |
-| Premium Tier | Reserved for advanced tools | Analytics, automation (Phase 2+)
+- **Inline CTA**: “Want smarter results? Try our AI-powered search.”
+- **Empty State CTA**: “No matches found. Try AI search for better suggestions.”
+- **Search Bar Toggle**: Dual-mode search bar with “New” badge on AI tab
+- **AI Preview Snippet**: Show sample AI results based on current filters
 
-#### 🔐 Privacy & Cost Control
-- No PII sent to OpenAI
-- Usage tracked via Supabase
-- Caching and fallback logic reduce API calls
-- Ad revenue partially offsets AI costs
+#### 💸 Monetization & Cost Control
+- **Free Tier**: 3–5 AI queries/day
+- **Ad Unlocks**: Watch rewarded video to unlock 2–3 additional queries
+- **Fallback Logic**: Suggest traditional search if quota is exceeded
+- **Caching**: Common queries cached to reduce API costs
+- **Tracking**: Supabase-based usage counters per user/session
 
 #### 📈 Business Impact
-- High engagement during active search periods
-- Differentiator from legacy platforms (28hse, Squarefoot)
-- Investor appeal through AI integration
-- Scalable model with predictable cost structure
+- AI search offered as a premium experience layered over traditional search
+- CTA strategy drives engagement without forcing adoption
+- Ad unlock model offsets AI costs while maintaining accessibility
 
 ---
 

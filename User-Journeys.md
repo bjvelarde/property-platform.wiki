@@ -555,7 +555,6 @@ describe('Prospect to Landlord Journey - Cross-border', () => {
 ## 🎯 Journey Diagrams
 
 ### 1. **Role Acquisition Flowchart**
-- Show how users transition between roles:
   ```mermaid
   graph TD
     A[Prospect] --> B[Signs Lease → Tenant]
@@ -563,7 +562,6 @@ describe('Prospect to Landlord Journey - Cross-border', () => {
     B --> D[Also Lists → Multi-role]
     C --> E[Also Signs → Multi-role]
   ```
-- This helps visualize your “action-based role system” philosophy.
 
 ---
 

@@ -71,6 +71,8 @@ To encourage AI adoption, the platform includes contextual prompts:
 - **Operational Efficiency**: Digital tools replacing manual processes (70% faster onboarding)
 - **Competitive Edge**: Level playing field against large agencies with bigger marketing budgets
 - **International Reach**: Access to overseas landlords through multi-language platform
+- **Issue Management Delegation**: Landlords can assign managers to handle tenant maintenance requests via in-app ticketing system — reducing friction and improving tenant satisfaction.
+
 
 **For Digital-First Agencies:**
 - **Modern Workflows**: Replace legacy systems with cloud-native platform
@@ -82,6 +84,7 @@ To encourage AI adoption, the platform includes contextual prompts:
 - **Service Marketplace**: Connect landlords with vetted professional services
 - **Direct Management Option**: Landlords can self-manage or hire managers
 - **AI-Powered Platform**: Natural language search and automated guidance
+- **Integrated Issue Resolution**: Tenants submit maintenance requests through a structured system; managers handle tickets on behalf of landlords, with full transparency and performance tracking.
 
 **Competitive Positioning:**
 - Not competing with big agencies - Empowering small/medium managers to compete effectively
@@ -128,6 +131,7 @@ To encourage AI adoption, the platform includes contextual prompts:
 2. **Platform Growth**: Natural progression from renters to property investors
 3. **Network Effects**: Multi-role users driving engagement across platform features
 4. **Service Revenue**: Marketplace connecting landlords with professional managers
+5. **Accountability & Trust**: Transparent issue resolution and performance-based reputation system for landlords and managers
 
 ### Success Metrics
 
@@ -138,6 +142,9 @@ To encourage AI adoption, the platform includes contextual prompts:
 - High retention for multi-role users (> 60% 30-day retention)
 - **AI search engagement**: Average 2–3 queries per active session 🆕
 - **Ad unlock usage**: > 20% of free users watch ads for extra queries 🆕
+- High resolution rate for tenant-reported issues (> 85% within 7 days)
+- Responsiveness rating average > 4.2/5 for service providers and landlords
+- > 50% of tenants use ticketing system at least once during lease
 
 #### Business Success  
 - Active service marketplace usage (> 15% of landlords hiring managers)
@@ -147,12 +154,18 @@ To encourage AI adoption, the platform includes contextual prompts:
 - Referral fee revenue from verified hires (target: HK$300–HK$500 per hire)
 - SaaS subscription adoption among service providers (target: 30% conversion from free tier)
 - Premium AI bundle uptake (target: 10% of active users)
+- Increased service marketplace adoption driven by delegated issue handling (target: 20% of landlords opt-in)
+- Reputation-based placement boosts engagement (top-rated providers see 30% more inquiries)
+- Reduced tenant churn due to improved issue resolution experience (target: < 10% churn among engaged tenants)
 
 #### Technical Success
 - Smooth role acquisition triggers (zero user confusion)
 - Dynamic UI adapting to user state (< 100ms role-based updates)
 - Scalable permission system (supporting 10k+ concurrent users)
 - **AI query tracking**: Supabase-based usage counters and caching 🆕
+- Ticketing system uptime > 99.9%
+- Escalation logic triggers < 5% of total tickets (indicating healthy responsiveness)
+- Feedback loop integrated with Supabase for real-time reputation scoring
 
 ## 💰 Monetization Strategy
 
@@ -166,12 +179,17 @@ To encourage AI adoption, the platform includes contextual prompts:
 - Each ad view unlocks additional AI usage
 - Ad revenue partially offsets OpenAI API costs
 - Cached responses reduce repeat API calls
+- Increased tenant engagement through issue reporting drives platform usage and ad unlocks
 
 ### 🧱 Future Premium Features (Phase 2+)
 - Smart pricing suggestions for landlords
 - Lease automation and renewal workflows
 - Portfolio analytics for multi-property owners
 - Priority support and early access to new tools
+- Maintenance ticket inbox and SLA tracking for managers
+- Reputation analytics dashboard for service providers
+- Priority placement for top-rated managers based on tenant feedback
+
 
 ### 📊 Revenue Streams
 | Source | Description |
@@ -179,18 +197,22 @@ To encourage AI adoption, the platform includes contextual prompts:
 | **Ad Revenue** | From free users watching rewarded videos to unlock AI |
 | **Service Marketplace Fees** | Commission from property managers and agents |
 | **Premium Subscriptions** | For advanced tools and automation (future) |
+| **Reputation-Based Placement** | Premium visibility for highly rated service providers in marketplace |
 
 ### 🧲 Referral Fee Model
 - **Flat-rate referral fees** for successful service provider connections (e.g., HK$300–HK$500 per verified hire)
 - No commission-based pricing — platform facilitates connections, not transactions
 - Compliant with HK regulations (no property-agent license required)
+- Verified managers with strong responsiveness scores are prioritized for referral placements
 
 ### 🧱 SaaS Subscription Tiers (Phase 2+)
 | Tier | Price | Features |
 |------|-------|----------|
 | Basic | HK$0 | List properties, receive inquiries |
 | Pro | HK$500/mo | Analytics, priority placement, service marketplace |
-| Enterprise | HK$2,000/mo | Portfolio tools, team accounts, API access |
+| Enterprise | HK$2,000/mo | Portfolio tools, team accounts, API access, ticketing inbox, reputation analytics |
+
+
 
 ### 🎁 Premium AI Bundles
 - Microtransaction model: HK$8–HK$28 for 10–50 extra AI queries
@@ -336,6 +358,203 @@ To encourage AI adoption, the platform includes contextual prompts:
 - **Implementation**: `country_code`, `currency`, `preferred_language` fields with HK defaults
 - **Benefit**: Seamless expansion from HK to Singapore, Japan, etc. without schema changes
 
+#### 9. Tenant Issue Ticketing System ✅
+- **Decision**: Build a structured ticketing system for tenants to report property issues, with routing logic and feedback loop
+- **Implementation**: Supabase schema for tickets, status updates, and feedback; role-based routing to landlords or assigned managers
+- **Benefit**: Improves tenant experience, enables landlord delegation, and powers reputation scoring for service providers
+
+---
+
+### 🚀 Deployment Strategy
+
+This section outlines how new features — including the ticketing system and reputation mechanics — will be safely deployed across environments.
+
+#### 🧪 Staging Environment
+
+- All ticketing and feedback flows will be tested in staging before production release
+- Role-based routing logic validated with test accounts (tenant, landlord, manager, admin)
+- Reputation score calculations simulated with mock feedback data
+
+#### 🛠️ Feature Flags
+
+- Ticketing system rollout gated behind feature flags
+- Gradual enablement by user role and region
+- Feedback loop and reputation scoring activated only after ticketing flow is stable
+
+#### 🔁 Rollout Phases
+
+1. **Internal QA & UAT**: Core team tests ticketing flow and feedback UX
+2. **Pilot Release**: Enable for select properties and managers
+3. **Full Release**: Open to all tenants, landlords, and service providers
+4. **Reputation Activation**: Begin scoring and placement logic after feedback volume reaches threshold
+
+#### 🔒 Safety & Rollback
+
+- All ticket actions logged with audit trails
+- Escalation logic monitored for false positives
+- Rollback plan includes disabling ticketing routes and hiding feedback UI
+
+---
+
+### 📊 Monitoring & Observability Plan
+
+This section outlines how the platform will monitor health, performance, and user behavior across the ticketing system and reputation mechanics.
+
+#### 🔍 Ticketing System Monitoring
+
+- **Metrics Tracked**
+  - Ticket volume per day
+  - Average resolution time
+  - Escalation rate (% of tickets unresolved after X days)
+- **Alerts**
+  - Unusually high ticket volume (spike detection)
+  - SLA violations or delayed responses
+  - Feedback scores below threshold for specific providers
+
+#### ⭐ Reputation System Monitoring
+
+- **Metrics Tracked**
+  - Feedback submission rate
+  - Average responsiveness score per provider
+  - Visibility impact based on reputation thresholds
+- **Alerts**
+  - Score manipulation attempts (e.g., duplicate feedback)
+  - Sudden drops in provider ratings
+  - Inactive providers with unresolved tickets
+
+#### 📈 Platform-Wide Observability
+
+- **Tools**
+  - Supabase logs for audit trails and role-based access
+  - Custom dashboards for ticket flow and feedback analytics
+  - Real-time event tracking via client-side telemetry
+
+- **User Behavior Insights**
+  - % of tenants using ticketing system
+  - % of landlords delegating issue handling
+  - Correlation between responsiveness and retention
+
+---
+
+### ⚙️ DevOps Workflow
+
+This section outlines how the platform’s infrastructure supports continuous integration, safe deployments, and scalable operations — including the new ticketing and reputation systems.
+
+#### 🧪 CI/CD Pipeline
+
+- **Tools**: GitHub Actions for build, test, and deploy
+- **Stages**:
+  - Linting and type checks
+  - Unit and integration tests (Vitest + Testing Library)
+  - E2E tests (Playwright) for ticketing flow and feedback UX
+  - Staging deployment with feature flags
+  - Production deployment with rollback hooks
+
+#### 🔁 Feature Flag Management
+
+- Ticketing system and reputation scoring gated by flags
+- Gradual rollout by user role and region
+- Flags managed via Supabase config or LaunchDarkly (TBD)
+
+#### 📦 Infrastructure
+
+- **Backend**: Supabase (Postgres + Auth + Storage)
+- **Frontend**: Next.js with tRPC and Tailwind
+- **Monitoring**: Custom dashboards + Supabase logs + client telemetry
+
+#### 🔒 Secrets & Access
+
+- Environment variables managed via GitHub Secrets
+- Role-based access enforced at API and database level
+- Audit trails for ticket actions and feedback submissions
+
+#### 📈 Scaling Strategy
+
+- Supabase row-level security for multi-tenant data isolation
+- Ticketing and feedback tables indexed for performance
+- Escalation logic runs on scheduled jobs (e.g., cron or Supabase Edge Functions)
+
+---
+
+### 🎨 UI/UX Design System
+
+This section outlines the design principles, component structure, and user flows for the ticketing system and reputation mechanics.
+
+#### 🎯 Design Principles
+
+- **Clarity**: Issue reporting should be intuitive and frictionless
+- **Trust**: Feedback and reputation visuals must reinforce transparency and accountability
+- **Modularity**: Components are reusable across tenant, landlord, and manager views
+
+#### 🧩 Core Components
+
+- `TicketForm`: Category selector, description field, media upload, anonymity toggle
+- `TicketStatusTracker`: Visual timeline of ticket progress (submitted → assigned → resolved)
+- `FeedbackModal`: Post-resolution rating with optional comments
+- `ReputationBadge`: Visual indicator of provider responsiveness (e.g., ⭐ 4.8/5)
+
+#### 🔄 User Flows
+
+##### Tenant Flow
+1. Submit issue via `TicketForm`
+2. Track progress via `TicketStatusTracker`
+3. Submit feedback via `FeedbackModal`
+
+##### Landlord Flow
+1. View tickets for owned properties
+2. Assign to manager or resolve directly
+3. View feedback and reputation impact
+
+##### Manager Flow
+1. Receive assigned tickets
+2. Resolve and update status
+3. Monitor SLA and feedback scores
+
+#### 🧪 UX Testing
+
+- A/B test feedback submission UX (modal vs inline)
+- Heatmaps for ticket form completion rates
+- Usability testing for escalation visibility and reputation clarity
+
+---
+
+### ♿ Accessibility Strategy
+
+This section outlines how the platform ensures inclusive access to the ticketing system, feedback flow, and reputation mechanics.
+
+#### 🌐 Core Principles
+
+- **Perceivable**: All content and interactions must be visible and understandable to users with visual, auditory, or cognitive impairments
+- **Operable**: All flows must be navigable via keyboard, screen reader, or assistive technologies
+- **Understandable**: Language must be clear, feedback must be contextual, and errors must be easy to resolve
+- **Robust**: Components must work across devices, browsers, and assistive platforms
+
+#### 🧩 Component-Level Accessibility
+
+- `TicketForm`
+  - Labelled fields with ARIA roles
+  - Keyboard navigation and focus management
+  - Media upload with descriptive alt text prompts
+
+- `TicketStatusTracker`
+  - Visual timeline paired with text-based status updates
+  - Screen reader support for status changes
+
+- `FeedbackModal`
+  - Star rating accessible via keyboard and screen reader
+  - Optional comment field with clear instructions
+
+- `ReputationBadge`
+  - Text-based score alongside visual icon
+  - Tooltip with explanation for screen reader users
+
+#### 🔍 Testing & Compliance
+
+- WCAG 2.1 AA compliance across all new flows
+- Manual screen reader testing (NVDA, VoiceOver)
+- Automated audits via axe-core and Lighthouse
+- Accessibility regression tests in CI pipeline
+
 ---
 
 ## 👥 Target Audience
@@ -356,11 +575,15 @@ To encourage AI adoption, the platform includes contextual prompts:
 - **Description**: Active tenant managing rental life
 - **Goals**: Pay rent, request maintenance, communicate with landlord
 - **Acquisition**: Automatic upon lease signing
+- **New Capability**: Submit maintenance requests via in-app ticketing system with status tracking and optional anonymity
+- **Benefit**: Safer, more transparent way to report issues without fear of confrontation
 
 #### 3. The Property Owner (Landlord)
 - **Description**: Individual property owner
 - **Goals**: Manage properties, find tenants, hire managers
 - **Acquisition**: Automatic upon property listing
+- **New Capability**: Delegate issue handling to verified property managers via service marketplace
+- **Benefit**: Hands-off management with full visibility into ticket resolution and tenant satisfaction
 
 #### 4. The Service Provider (Property Manager)
 - **Description**: Professional property management service focused on ongoing operations
@@ -368,6 +591,8 @@ To encourage AI adoption, the platform includes contextual prompts:
 - **Services**: Maintenance coordination, rent collection, tenant communications, financial reporting
 - **Onboarding**: Verified professional account (Phase 2)
 - **MVP Access**: Curated contact list for landlord connections
+- **New Capability**: Receive and manage tenant maintenance tickets with SLA tracking and feedback loop
+- **Benefit**: Operational clarity, performance metrics, and increased visibility in marketplace based on responsiveness
 
 #### 5. The Transaction Specialist (Property Agent/Agency)
 - **Description**: Real estate professionals focused on property transactions
@@ -392,6 +617,7 @@ To encourage AI adoption, the platform includes contextual prompts:
 - License validation with jurisdictional compliance
 - Freemium model: Free basic verification → Paid business features
 - Capability restrictions based on professional licensing
+- **Responsiveness Tracking**: Service providers and landlords are rated based on how quickly and effectively they respond to tenant issues submitted through the platform’s ticketing system. Poor responsiveness impacts visibility in the marketplace and eligibility for premium features.
 - Referral fee model does not require property-agent licensing
 - Platform facilitates connections only — no negotiation or representation
 - Terms of Service clearly define platform as a technology provider
@@ -405,6 +631,8 @@ To encourage AI adoption, the platform includes contextual prompts:
 - Manager ↔ Agency collaboration networks
 - Cross-service provider trust clusters
 - Admin-verified partnership badges for enhanced credibility
+- **Performance-Based Trust Signals**: Providers with consistently high ratings for issue resolution receive enhanced visibility, badges, and placement priority in the service marketplace.
+
 
 ---
 
@@ -426,6 +654,12 @@ graph TD
 
   G --> K[My Rentals]
   J --> L[My Properties]
+
+  G --> M[Submit maintenance issue]
+  M --> N[Ticket assigned to landlord or manager]
+  N --> O[Issue resolved + feedback submitted]
+  O --> P[Reputation score updated]
+
 ```
 
 ### 🔍 AI Search Engagement Flow
@@ -454,18 +688,25 @@ graph TD
 - Optional ad unlock: +2–3 queries/day via rewarded video
 - Premium tier reserved for advanced tools (analytics, automation)
 - AI usage tracked via Supabase for cost control and insights
+- Reputation-based placement in the service marketplace incentivizes responsiveness and drives SaaS upgrades
+- Ticketing system increases tenant engagement and platform stickiness
 
 ### 📊 Success Metrics (AI & Engagement) 🆕
 - > 2 AI queries/session for active users
 - > 20% ad unlock conversion rate among free users
 - > 30% of AI query costs offset by ad revenue
 - > 50% of prospects engage with AI search during first session
+- > 85% of tenant issues resolved within 7 days
+- > 4.2/5 average responsiveness rating across service providers
+- > 20% of landlords delegate issue handling to managers via the platform
 
 ### Network Effects
 - **Tenants becoming Landlords**: Natural progression as users build wealth
 - **Landlords hiring Managers**: Platform revenue through service marketplace  
 - **Multi-role Engagement**: Increased platform stickiness and lifetime value
 - **Referral Opportunities**: Satisfied users referring other property stakeholders
+- **Responsive Managers Gain Visibility**: High-performing service providers rise in search rankings, attracting more clients
+- **Tenant Feedback Loops**: Ratings influence landlord and manager behavior, improving overall platform quality
 
 ### Monetization Strategy
 
@@ -483,16 +724,22 @@ graph TD
 - Fully functional MVP with core role acquisition
 - Initial user base of 1,000+ active users
 - Working service marketplace with verified managers
+- Launch tenant issue reporting system with ticket tracking and feedback loop
+- Begin collecting responsiveness ratings for landlords and managers
 
 ### Medium-term (6-12 months)  
 - Mobile applications for iOS and Android
 - Advanced features (digital leases, payment processing)
 - Geographic expansion beyond initial market
+- Integrate ticketing system into mobile apps with push notifications and SLA tracking
+- Use reputation scores to drive service provider placement and premium feature eligibility
 
 ### Long-term (12-24 months)
 - AI-powered property recommendations
 - Enterprise features for professional landlords
 - Market leadership in intuitive property management
+- Reputation-based service marketplace with dynamic ranking and performance badges
+- Predictive issue resolution using AI (e.g., auto-suggested fixes, proactive maintenance prompts)
 
 ## 🚀 Go-to-Market & Funding Strategy
 
@@ -503,6 +750,8 @@ graph TD
 - [ ] **Cyberport Application**: Business plan, financial projections, team profiles
 - [ ] **Property Manager Partnerships**: 2-3 pilot partners with 500+ real listings
 - [ ] **Data Migration Tools**: CSV/API import for partner portfolios
+- [ ] **Ticketing System MVP**: Launch structured issue reporting flow for tenants with routing and feedback
+- [ ] **Reputation Framework Activation**: Begin collecting responsiveness ratings for landlords and managers
 
 ### Phase 2: Market Validation & User Acquisition (Weeks 5-12)  
 **Objective**: Prove product-market fit in Hong Kong
@@ -511,6 +760,8 @@ graph TD
 - [ ] **Expat Community Targeting**: International tenant acquisition
 - [ ] **Feature Refinement**: Based on partner and user feedback
 - [ ] **Seed Round Preparation**: Metrics and traction for next funding
+- [ ] **Service Delegation Campaign**: Promote manager onboarding for landlords seeking hands-off issue handling
+- [ ] **Reputation-Based Placement**: Use feedback scores to drive visibility in service marketplace
 
 ### Phase 3: Scale & Monetization (Months 4-12)
 **Objective:** Regional expansion and revenue growth
@@ -522,6 +773,9 @@ graph TD
 - [ ] **Referral Fee Activation**: Flat-rate fees for verified service provider connections
 - [ ] **SaaS Subscription Launch**: Tiered pricing for service providers and landlords
 - [ ] **Premium AI Bundle Rollout**: Microtransaction model for high-engagement users
+- [ ] **Ticketing System Expansion**: SLA tracking, push notifications, and analytics for managers
+- [ ] **Reputation Monetization**: Premium placement and feature unlocks based on performance scores
+- [ ] **Tenant Retention Boost**: Use issue resolution metrics to reduce churn and increase satisfaction
 
 ### 🎯 Partnership Acquisition Strategy
 **Target Segments:**
@@ -534,12 +788,36 @@ graph TD
 - Reduced commission rates (5% vs industry 8-10%)
 - Co-development input and feature prioritization
 - Joint marketing and case study development
+- Early access to ticketing system and reputation dashboard
+- Visibility boost for responsive managers via performance-based placement
 
 **Success Metrics:**
 - 80% portfolio migration from pilot partners
 - 30-day reduction in vacancy rates
 - 25% increase in international tenant placements
 - 15% service marketplace adoption
+
+## 📌 Risks & Mitigations
+
+This section outlines key risks associated with platform adoption, user behavior, and technical implementation — along with mitigation strategies to ensure trust, stability, and growth.
+
+### Risk: Unresponsive landlords or service providers
+- **Mitigation**: Ticketing system tracks issue resolution and triggers escalation if no response is received within a defined timeframe. Reputation scores penalize poor responsiveness, reducing visibility in the marketplace.
+
+### Risk: Tenant fear of retaliation for reporting issues
+- **Mitigation**: Anonymous issue reporting and feedback options protect tenant identity while ensuring accountability. All interactions are logged with audit trails.
+
+### Risk: Low trust in service providers
+- **Mitigation**: Post-resolution ratings and performance analytics build a transparent reputation layer. High-performing providers gain visibility; poor performers are deprioritized.
+
+### Risk: Abuse of anonymous reporting
+- **Mitigation**: Rate limits, behavioral flags, and moderation tools prevent spam or malicious reports while preserving tenant safety.
+
+### Risk: Scalability of ticket routing and escalation
+- **Mitigation**: Role-based routing and modular escalation logic ensure the system scales with property volume and user growth.
+
+### Risk: Data privacy and compliance
+- **Mitigation**: All ticket data is stored securely in Supabase with role-based access controls. Feedback is anonymized where applicable. Platform adheres to local data protection regulations.
 
 ---
 

@@ -184,6 +184,40 @@ describe('Role Acquisition System', () => {
   })
 })
 ```
+
+### Ticketing System QA
+
+- **Unit Tests**
+  - Ticket creation, status transitions, and feedback submission
+  - Escalation logic triggers after timeout thresholds
+- **Integration Tests**
+  - Role-based routing: tenant → landlord/manager
+  - Feedback loop: ticket → rating → reputation update
+- **E2E Tests**
+  - Tenant submits issue → Manager resolves → Tenant submits feedback
+  - Anonymous ticket submission and audit trail verification
+
+### Reputation Mechanics QA
+
+- **Score Calculation**
+  - Aggregate responsiveness and feedback scores per provider
+  - Weighting logic for recent vs. historical performance
+- **Placement Logic**
+  - Visibility boost for top-rated providers
+  - Penalty thresholds for low responsiveness
+- **Security & Integrity**
+  - Prevent duplicate or spam feedback
+  - Ensure ratings are immutable post-submission
+
+### Manual QA & UAT
+
+- **Tenant UAT**
+  - Issue reporting flow, anonymity toggle, and feedback UX
+- **Landlord UAT**
+  - Ticket inbox, delegation options, and visibility controls
+- **Manager UAT**
+  - SLA tracking, resolution workflow, and reputation dashboard
+
 ---
 
 ## 🎨 UI/UX Specifications
@@ -610,3 +644,4 @@ export const dataImportConfig = {
 - Service marketplace access
 
 ---
+

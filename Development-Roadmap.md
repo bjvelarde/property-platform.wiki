@@ -371,3 +371,4 @@ pnpm demo:check    # Demo data validation & presentation readiness
 - **Scale**: Multi-region deployment, microservices architecture
 
 ---
+

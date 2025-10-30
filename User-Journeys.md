@@ -113,100 +113,66 @@ To address the common hesitation tenants feel when reporting property issues —
 3. **Benefit Unlock**: Priority access, faster responses, trust badges
 4. **Reputation Carryover**: Verified status transitions to tenant role
 
-## 🌐 Core User Journeys
+## 🧭 Core User Journeys & Flows
 
-### Journey 1: Prospect → Tenant (International Flow)
+The platform supports dynamic user journeys based on role acquisition through action. Below are the core flows for each role, including future expansion into commercial and hospitality contexts.
 
-#### Scenario: Alex finds rental in preferred language
-1. LANGUAGE SETUP
-   - Alex visits platform (browser set to zh-TW)
-   - Platform loads in Traditional Chinese automatically
-   - Language selector visible in header
+---
 
-2. PROPERTY DISCOVERY
-   - Browse properties with Chinese interface
-   - Search filters and labels in Traditional Chinese
-   - Property descriptions (if available in Chinese) or English with translation note
+### 👤 Prospect Journey
+- Begins with natural-language property search (AI or traditional)
+- Browses vacant listings via list or map view
+- Optional: signs up to save favorites or unlock extra AI queries
 
-3. LEASE SIGNING
-   - Contact landlord (message templates in Chinese)
-   - Lease agreement available in both English (legal) and Chinese (explanation)
-   - Sign lease flow in preferred language
+---
 
-4. ROLE ACQUISITION
-   - Automatic tenant role assignment
-   - Welcome message in Traditional Chinese
-   - "My Rentals" section now available in dashboard
+### 🏠 Tenant Journey
+- Signs lease digitally to acquire tenant role
+- Gains access to tenant dashboard with lease details and ticketing system
+- Can report property issues via structured ticket form:
+  - Photo/video upload
+  - Status tracking
+  - Escalation logic if unresolved
+  - Optional anonymity
+- After resolution, leaves feedback that contributes to landlord/manager reputation
 
-5. ONGOING USAGE
-   - All tenant features (rent payments, maintenance) in Chinese
-   - Can switch languages without losing context
+---
 
-#### Acceptance Criteria (BDD Format)
-```typescript
-describe('Prospect to Tenant Journey - International', () => {
-  describe('When a Chinese-speaking user signs a lease', () => {
-    it('should complete the entire flow in Traditional Chinese', async () => {
-      // Given: User with zh-TW browser preference
-      const user = createUser({ language: 'zh-TW' })
-      
-      // When: User completes tenant acquisition
-      await user.browseProperties()
-      await user.signLease(property)
-      
-      // Then: All interactions should be in Traditional Chinese
-      expect(ui.language).toBe('zh-TW')
-      expect(user.roles.isTenant).toBe(true)
-      expect(user.preferences.language).toBe('zh-TW')
-    })
-  })
-})
-```
+### 🧑‍💼 Landlord Journey
+- Lists property to acquire landlord role
+- Views portfolio via dashboard and map view
+- Receives inquiries and manages leases
+- Can delegate issue handling to verified managers
+- Gains visibility through responsiveness and feedback scores
 
-### Journey 2: Prospect → Landlord (Cross-border Owner)
+---
 
-#### Scenario: Yuki lists US property from Japan
-1. LANGUAGE CONTEXT
-   - Yuki accesses platform from Japan (ja preferred)
-   - Platform loads in Japanese
-   - Can toggle to English for specific legal terms
+### 🧑‍💼 Manager Journey
+- Onboarded as service provider (not a user role)
+- Assigned properties by landlords
+- Handles tenant tickets via SLA-aware inbox
+- Reputation score based on resolution speed and tenant feedback
+- Optional: access to analytics and multi-property tools
 
-2. PROPERTY CREATION
-   - List property form in Japanese interface
-   - Address fields support international formats
-   - Currency selection (USD for US property)
-   - Legal disclaimers available in both Japanese and English
+---
 
-3. MANAGER HIRING
-   - Browse property managers with language filters
-   - Search for Japanese-speaking managers in area
-   - Communication preferences set to Japanese
+### 🧑‍💼 Agent Journey
+- Onboarded as transactional service provider
+- Promotes listings and schedules viewings
+- Uses map view to visualize assigned listings and inquiry activity
+- Optional: route planning and prospect engagement tools
 
-4. ROLE ACQUISITION  
-   - Automatic landlord role assignment
-   - Dashboard now shows "My Properties" in Japanese
-   - Management tools localized for Japanese workflow
+---
 
-#### Acceptance Criteria
-```typescript
-describe('Prospect to Landlord Journey - Cross-border', () => {
-  describe('When a Japanese user lists an international property', () => {
-    it('should support mixed-language content and international formats', async () => {
-      // Given: Japanese user listing US property
-      const user = createUser({ language: 'ja', location: 'JP' })
-      const property = createProperty({ location: 'US', currency: 'USD' })
-      
-      // When: User creates property listing
-      await user.createPropertyListing(property)
-      
-      // Then: Interface should handle international context
-      expect(ui.language).toBe('ja')
-      expect(property.currency).toBe('USD')
-      expect(user.roles.isLandlord).toBe(true)
-    })
-  })
-})
-```
+### 🏢 Future Journeys: Establishment Properties
+- **Merchant Onboarding**: Shop owners lease retail units in malls or mixed-use buildings
+- **Hotel Room Management**: Hospitality managers oversee occupancy, maintenance, and booking status
+- **Office Space Leasing**: Agents and landlords manage flexible office units with dynamic availability
+- **Multi-Tenant SLA Flows**: Managers handle service requests across multiple business tenants with priority routing and analytics
+
+These future journeys will reuse core platform components (e.g., ticketing, map view, reputation scoring) while adapting terminology and workflows to suit commercial and hospitality contexts.
+
+---
 
 ## 🏢 Service Provider Journeys
 
@@ -418,144 +384,6 @@ const formatters = {
 2. Cross-device synchronization
 3. URL parameter override capability
 4. Profile management for language settings
-
----
-
-## 🎯 Core User Journeys
-
-### Journey 1: Prospect → Tenant (International Flow)
-
-#### Scenario: Alex finds rental in preferred language
-1. LANGUAGE SETUP
-   - Alex visits platform (browser set to zh-TW)
-   - Platform loads in Traditional Chinese automatically
-   - Language selector visible in header
-
-2. PROPERTY DISCOVERY
-   - Browse properties with Chinese interface
-   - Search filters and labels in Traditional Chinese
-   - Property descriptions (if available in Chinese) or English with translation note
-
-3. LEASE SIGNING
-   - Contact landlord (message templates in Chinese)
-   - Lease agreement available in both English (legal) and Chinese (explanation)
-   - Sign lease flow in preferred language
-
-4. ROLE ACQUISITION
-   - Automatic tenant role assignment
-   - Welcome message in Traditional Chinese
-   - "My Rentals" section now available in dashboard
-
-5. ONGOING USAGE
-   - All tenant features (rent payments, maintenance) in Chinese
-   - Can switch languages without losing context
-
-#### Acceptance Criteria (BDD Format)
-```typescript
-describe('Prospect to Tenant Journey - International', () => {
-  describe('When a Chinese-speaking user signs a lease', () => {
-    it('should complete the entire flow in Traditional Chinese', async () => {
-      // Given: User with zh-TW browser preference
-      const user = createUser({ language: 'zh-TW' })
-      
-      // When: User completes tenant acquisition
-      await user.browseProperties()
-      await user.signLease(property)
-      
-      // Then: All interactions should be in Traditional Chinese
-      expect(ui.language).toBe('zh-TW')
-      expect(user.roles.isTenant).toBe(true)
-      expect(user.preferences.language).toBe('zh-TW')
-    })
-  })
-})
-```
-
-### Journey 2: Prospect → Landlord (Cross-border Owner)
-
-#### Scenario: Yuki lists US property from Japan
-1. LANGUAGE CONTEXT
-   - Yuki accesses platform from Japan (ja preferred)
-   - Platform loads in Japanese
-   - Can toggle to English for specific legal terms
-
-2. PROPERTY CREATION
-   - List property form in Japanese interface
-   - Address fields support international formats
-   - Currency selection (USD for US property)
-   - Legal disclaimers available in both Japanese and English
-
-3. MANAGER HIRING
-   - Browse property managers with language filters
-   - Search for Japanese-speaking managers in area
-   - Communication preferences set to Japanese
-
-4. ROLE ACQUISITION  
-   - Automatic landlord role assignment
-   - Dashboard now shows "My Properties" in Japanese
-   - Management tools localized for Japanese workflow
-
-#### Acceptance Criteria
-```typescript
-describe('Prospect to Landlord Journey - Cross-border', () => {
-  describe('When a Japanese user lists an international property', () => {
-    it('should support mixed-language content and international formats', async () => {
-      // Given: Japanese user listing US property
-      const user = createUser({ language: 'ja', location: 'JP' })
-      const property = createProperty({ location: 'US', currency: 'USD' })
-      
-      // When: User creates property listing
-      await user.createPropertyListing(property)
-      
-      // Then: Interface should handle international context
-      expect(ui.language).toBe('ja')
-      expect(property.currency).toBe('USD')
-      expect(user.roles.isLandlord).toBe(true)
-    })
-  })
-})
-```
-
-### Journey 3: Multi-language Tenant (Min-ji's Experience)
-
-#### Scenario: Korean student rents in English-speaking city
-1. INITIAL SETUP
-   - Min-ji sets platform to Korean (ko)
-   - All navigation and UI in Korean
-   - Property content shows English originals with translation availability
-
-2. PROPERTY SEARCH
-   - Search in Korean interface
-   - Location search with Korean place name support
-   - Filter for Korean-speaking landlords (if available)
-
-3. COMMUNICATION
-   - Contact forms with Korean templates
-   - Automatic translation options for English responses
-   - Preference to connect with bilingual managers
-
-4. LEASE UNDERSTANDING
-   - Lease summary in Korean
-   - Important legal terms highlighted with explanations
-   - Option to consult with Korean-speaking legal service
-
-### Journey 4: Bilingual Service Provider (Wei's Workflow)
-
-#### Scenario: Manager serves clients in multiple languages
-1. PROFILE SETUP
-   - Wei sets primary language to Chinese (zh-CN)
-   - Indicates fluency in English and Chinese
-   - Services described in both languages
-
-2. CLIENT MANAGEMENT
-   - Receive inquiries in client's preferred language
-   - Respond in same language or use translation tools
-   - Contract templates available in multiple languages
-
-3. SERVICE DELIVERY
-   - Communication logs preserve original language
-   - Automated translations for cross-language communication
-   - Billing and reports in client's preferred language
 
 ---
 

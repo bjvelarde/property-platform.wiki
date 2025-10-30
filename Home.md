@@ -12,6 +12,7 @@ Key innovations include:
 - **Global-first design** with multilingual support and scalable monetization
 - **Map-based property visualization** using MapLibre and geocoding API for address-to-location conversion
 - **Role-adaptive map view** with dynamic markers and region-aware centering for prospects, tenants, landlords, managers, and agents
+- **Flexible property type support** for future expansion into commercial, hospitality, and mixed-use spaces
 
 The monetization strategy is lean and scalable: ad unlocks offset AI costs, referral fees monetize service connections, and premium tiers (including SaaS subscriptions and AI bundles) support high-value users. This approach keeps the platform accessible while supporting sustainable growth.
 

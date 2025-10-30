@@ -363,6 +363,14 @@ To encourage AI adoption, the platform includes contextual prompts:
 - **Implementation**: Supabase schema for tickets, status updates, and feedback; role-based routing to landlords or assigned managers
 - **Benefit**: Improves tenant experience, enables landlord delegation, and powers reputation scoring for service providers
 
+#### 10. 🗺️ Geolocation & Mapping Integration ✅
+To enhance the property browsing experience, the platform now supports map-based visualization of listings. When a landlord submits a property, the system uses a geocoding API to convert the address into latitude and longitude coordinates. These are stored in the database and rendered using MapLibre GL JS — a modern, open-source mapping library. This approach avoids Google Maps costs while delivering an intuitive, location-aware experience for prospects.
+
+#### 11. 🗺️ Role-Adaptive Map View ✅
+- **Decision**: Build a dedicated map page with dynamic behavior based on user role
+- **Implementation**: MapLibre GL JS renders markers for properties relevant to the user; mode selector allows switching between roles for multi-role users
+- **Benefit**: Improves usability, supports operational workflows, and enhances property discovery across all user types
+
 ---
 
 ### 🚀 Deployment Strategy
@@ -406,6 +414,8 @@ This section outlines how the platform will monitor health, performance, and use
   - Ticket volume per day
   - Average resolution time
   - Escalation rate (% of tickets unresolved after X days)
+  - Geocoding success rate
+  - Map rendering performance (load time, marker accuracy)
 - **Alerts**
   - Unusually high ticket volume (spike detection)
   - SLA violations or delayed responses
@@ -433,6 +443,12 @@ This section outlines how the platform will monitor health, performance, and use
   - % of tenants using ticketing system
   - % of landlords delegating issue handling
   - Correlation between responsiveness and retention
+
+- **Map View Metrics**
+  - Map page visit rate by role
+  - Marker click-through rate
+  - Mode selector usage frequency
+  - Inquiry conversion rate from map view  
 
 ---
 
@@ -492,6 +508,30 @@ This section outlines the design principles, component structure, and user flows
 - `TicketStatusTracker`: Visual timeline of ticket progress (submitted → assigned → resolved)
 - `FeedbackModal`: Post-resolution rating with optional comments
 - `ReputationBadge`: Visual indicator of provider responsiveness (e.g., ⭐ 4.8/5)
+
+#### 🗺️ Property Map Visualization Components
+- `PropertyMap`: Renders a MapLibre map centered on the property's coordinates with a custom marker and popup.
+- `MapMarker`: Displays property preview (price, title, thumbnail) on hover or click.
+- `MapCluster`: Optional grouping of nearby properties for dense areas.
+- `MapFallback`: Displays default map center or error message if coordinates are missing.
+
+#### 🧭 Property Map UX Considerations
+- Map appears on property detail page and optionally in listing grid view.
+- Responsive design ensures usability on mobile and desktop.
+- Tooltip and accessibility labels for screen reader compatibility.
+- Fallback logic ensures graceful degradation if geocoding fails.
+
+#### 🗺️ Map View Components
+- `MapView`: Full-screen map page with role-based rendering logic
+- `MapMarker`: Color-coded by status (vacant, occupied, reserved, inquiry, maintenance)
+- `MapLegend`: Floating legend explaining marker colors
+- `MapViewModeSelector`: Toggle for multi-role users to switch between Prospect, Landlord, Tenant, Manager, Agent views
+
+#### 🧭 Map View UX Considerations
+- Auto-center based on user’s region or property distribution
+- Responsive design for mobile and desktop
+- Marker interactivity varies by role (e.g., inquire, edit, report issue)
+- Fallback logic if no properties are available
 
 #### 🔄 User Flows
 
@@ -554,6 +594,8 @@ This section outlines how the platform ensures inclusive access to the ticketing
 - Manual screen reader testing (NVDA, VoiceOver)
 - Automated audits via axe-core and Lighthouse
 - Accessibility regression tests in CI pipeline
+
+
 
 ---
 

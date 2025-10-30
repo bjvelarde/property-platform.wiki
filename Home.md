@@ -10,6 +10,8 @@ Key innovations include:
 - **Service marketplace** for property managers and agents
 - **Supabase backend** with LangChain + OpenAI integration
 - **Global-first design** with multilingual support and scalable monetization
+- **Map-based property visualization** using MapLibre and geocoding API for address-to-location conversion
+- **Role-adaptive map view** with dynamic markers and region-aware centering for prospects, tenants, landlords, managers, and agents
 
 The monetization strategy is lean and scalable: ad unlocks offset AI costs, referral fees monetize service connections, and premium tiers (including SaaS subscriptions and AI bundles) support high-value users. This approach keeps the platform accessible while supporting sustainable growth.
 
@@ -44,7 +46,7 @@ Built with global users in mind, supporting:
 - **[Development Roadmap](Development-Roadmap)** - Complete timeline from MVP to mature platform
 
 ### Technical & Implementation  
-- **[Technical Specifications](Technical-Specifications)** - Tech stack, architecture, coding standards, testing strategy
+- **[Technical Specifications](Technical-Specifications)** – Tech stack, architecture, coding standards, testing strategy, **geolocation & mapping integration**, **role-adaptive map view**
 - **[Active Sprint](Active-Sprint)** - What we're working on RIGHT NOW
 
 ### User Experience

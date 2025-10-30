@@ -136,6 +136,16 @@ property-platform/
 - **Implementation**: MapLibre GL JS renders markers for properties relevant to the user; mode selector allows switching between roles for multi-role users
 - **Benefit**: Improves usability, supports operational workflows, and enhances property discovery across all user types
 
+### 🧱 Schema Design Updates
+
+#### 🏢 Multi-Vertical Property Schema 🆕
+- **Update**: The `properties` table now includes a `propertyType` field to support residential, commercial, hospitality, and mixed-use listings.
+- **Fields Added**:
+  - `propertyType`: `'residential' | 'commercial' | 'hospitality' | 'mixed-use'`
+  - `businessName`, `operatingHours`, `licenseNumber`, `floorNumber`, `unitNumber` (optional fields for non-residential units)
+- **Purpose**: Enables future expansion into malls, hotels, office spaces, and other establishment property types without disrupting residential flows.
+- **Status**: Implemented in schema; UI and workflows to be scoped for Phase 2
+
 ---
 
 ## 🎯 Testing Strategy (TDD/BDD)

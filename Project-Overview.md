@@ -3,7 +3,7 @@
 ## 🏠 Property Management Platform
 
 ### Vision
-A revolutionary property management platform where users naturally acquire roles through platform usage rather than upfront decisions. Users start as prospects and organically become tenants, landlords, or both based on their actions.
+A revolutionary property management platform where users naturally acquire roles through platform usage rather than upfront decisions. Users start as prospects and organically become tenants, landlords, or both based on their actions. The platform is designed to scale beyond residential tenancy, with future support for commercial, hospitality, and mixed-use property management.
 
 ### Core Philosophy
 **Action-Based Role System** 🟡 FOUNDATION READY - Technical infrastructure complete, user journeys pending:
@@ -29,6 +29,7 @@ A revolutionary property management platform where users naturally acquire roles
   Users retain all acquired capabilities as they evolve — no role downgrades or silos.
 - **Global-First Design**  
   Built with localization from day one, supporting 6 languages and ready for RTL expansion.
+  While the MVP focuses on residential rentals, the platform architecture supports expansion into commercial units, hotel rooms, and mixed-use spaces — enabling broader adoption and enterprise partnerships.  
 
 ---  
 
@@ -132,6 +133,7 @@ To encourage AI adoption, the platform includes contextual prompts:
 3. **Network Effects**: Multi-role users driving engagement across platform features
 4. **Service Revenue**: Marketplace connecting landlords with professional managers
 5. **Accountability & Trust**: Transparent issue resolution and performance-based reputation system for landlords and managers
+6. **Vertical Expansion**: Extend platform capabilities to support commercial, hospitality, and mixed-use property management for future enterprise partnerships
 
 ### Success Metrics
 
@@ -157,6 +159,7 @@ To encourage AI adoption, the platform includes contextual prompts:
 - Increased service marketplace adoption driven by delegated issue handling (target: 20% of landlords opt-in)
 - Reputation-based placement boosts engagement (top-rated providers see 30% more inquiries)
 - Reduced tenant churn due to improved issue resolution experience (target: < 10% churn among engaged tenants)
+- Commercial property support readiness (schema and UI adaptable to non-residential listings; target: 100% compatibility by Phase 2)
 
 #### Technical Success
 - Smooth role acquisition triggers (zero user confusion)
@@ -198,6 +201,7 @@ To encourage AI adoption, the platform includes contextual prompts:
 | **Service Marketplace Fees** | Commission from property managers and agents |
 | **Premium Subscriptions** | For advanced tools and automation (future) |
 | **Reputation-Based Placement** | Premium visibility for highly rated service providers in marketplace |
+| **Enterprise SaaS** | Subscription revenue from commercial landlords, mall operators, and hospitality managers |
 
 ### 🧲 Referral Fee Model
 - **Flat-rate referral fees** for successful service provider connections (e.g., HK$300–HK$500 per verified hire)
@@ -211,7 +215,7 @@ To encourage AI adoption, the platform includes contextual prompts:
 | Basic | HK$0 | List properties, receive inquiries |
 | Pro | HK$500/mo | Analytics, priority placement, service marketplace |
 | Enterprise | HK$2,000/mo | Portfolio tools, team accounts, API access, ticketing inbox, reputation analytics |
-
+| Commercial+ | HK$3,000/mo | Mall, hotel, and mixed-use portfolio tools; unit-level analytics; SLA dashboards |
 
 
 ### 🎁 Premium AI Bundles
@@ -371,6 +375,11 @@ To enhance the property browsing experience, the platform now supports map-based
 - **Implementation**: MapLibre GL JS renders markers for properties relevant to the user; mode selector allows switching between roles for multi-role users
 - **Benefit**: Improves usability, supports operational workflows, and enhances property discovery across all user types
 
+#### 12. 🏢 Flexible Property Type Support ✅
+- **Decision**: Extend the property schema to support multiple property types beyond residential, including commercial, hospitality, and mixed-use units.
+- **Implementation**: Add `propertyType` field to listings with values such as `'residential'`, `'commercial'`, `'hospitality'`, and `'mixed-use'`. Include optional fields like `businessName`, `operatingHours`, and `unitNumber` for non-residential listings.
+- **Benefit**: Enables future expansion into new verticals (e.g., mall units, hotel rooms, office spaces) without disrupting residential flows. Supports enterprise partnerships and SaaS monetization for commercial landlords and operators.
+
 ---
 
 ### 🚀 Deployment Strategy
@@ -388,13 +397,16 @@ This section outlines how new features — including the ticketing system and re
 - Ticketing system rollout gated behind feature flags
 - Gradual enablement by user role and region
 - Feedback loop and reputation scoring activated only after ticketing flow is stable
+- Commercial mode toggle for dashboards and listing flows
+- `commercialMode`: Enables UI and logic for non-residential property types (e.g., shops, hotels, offices)
 
 #### 🔁 Rollout Phases
 
 1. **Internal QA & UAT**: Core team tests ticketing flow and feedback UX
 2. **Pilot Release**: Enable for select properties and managers
 3. **Full Release**: Open to all tenants, landlords, and service providers
-4. **Reputation Activation**: Begin scoring and placement logic after feedback volume reaches threshold
+4. **Commercial Mode Activation**: Enable support for non-residential property types (e.g., shops, hotel rooms, offices) via schema toggle and UI adaptation. Rolled out to pilot partners managing establishment portfolios.
+5. **Reputation Activation**: Begin scoring and placement logic after feedback volume reaches threshold
 
 #### 🔒 Safety & Rollback
 
@@ -452,6 +464,28 @@ This section outlines how the platform will monitor health, performance, and use
 
 ---
 
+### 🏢 Commercial Property Monitoring 🆕
+
+To support future expansion into commercial, hospitality, and mixed-use properties, the platform will track:
+
+#### 📈 Metrics
+- Listing volume by property type (`residential`, `commercial`, `hospitality`, `mixed-use`)
+- SLA compliance across multi-tenant commercial units
+- Ticket resolution time for establishment properties
+- Merchant/operator feedback submission rate
+
+#### 🚨 Alerts
+- SLA violations for commercial tenants
+- Unusually high ticket volume from specific units or floors
+- Inactive commercial listings with unresolved issues
+
+#### 🔍 Behavior Insights
+- Map view usage for commercial mode
+- Inquiry conversion rate for shops, offices, and hotel rooms
+- Engagement rate from business operators vs. residential tenants
+
+---
+
 ### ⚙️ DevOps Workflow
 
 This section outlines how the platform’s infrastructure supports continuous integration, safe deployments, and scalable operations — including the new ticketing and reputation systems.
@@ -463,6 +497,7 @@ This section outlines how the platform’s infrastructure supports continuous in
   - Linting and type checks
   - Unit and integration tests (Vitest + Testing Library)
   - E2E tests (Playwright) for ticketing flow and feedback UX
+  - Schema compatibility tests for commercial property fields (`propertyType`, `businessName`, etc.)
   - Staging deployment with feature flags
   - Production deployment with rollback hooks
 

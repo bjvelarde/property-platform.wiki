@@ -121,6 +121,21 @@ property-platform/
 - AI Layer: LangChain + OpenAI
 - Hosting: Vercel
 
+### 🗺️ Geolocation & Mapping Integration ✅
+- **Decision**: Integrate MapLibre GL JS for frontend map rendering and Mapbox Geocoding API for address-to-coordinate conversion.
+- **Implementation**:
+  - Property listing form includes address input.
+  - On submission, backend calls Mapbox Geocoding API to retrieve `latitude` and `longitude`.
+  - Coordinates stored in Supabase `properties` table.
+  - Listing detail page includes `PropertyMap` component using MapLibre to render location marker.
+  - Fallback logic handles geocoding failures (e.g., default map center or error message).
+- **Benefit**: Enables intuitive, map-based property exploration without incurring Google Maps costs. Scalable, privacy-friendly, and compatible with international expansion.
+
+### 🗺️ Role-Adaptive Map View ✅
+- **Decision**: Build a dedicated map page with dynamic behavior based on user role
+- **Implementation**: MapLibre GL JS renders markers for properties relevant to the user; mode selector allows switching between roles for multi-role users
+- **Benefit**: Improves usability, supports operational workflows, and enhances property discovery across all user types
+
 ---
 
 ## 🎯 Testing Strategy (TDD/BDD)
@@ -196,6 +211,35 @@ describe('Role Acquisition System', () => {
 - **E2E Tests**
   - Tenant submits issue → Manager resolves → Tenant submits feedback
   - Anonymous ticket submission and audit trail verification
+
+### 🗺️ Geolocation & Mapping QA
+
+- **Unit Tests**
+  - Geocoding API response parsing
+  - Coordinate validation and error handling
+- **Integration Tests**
+  - Property listing form → geocoding → Supabase insert
+  - Map component renders correct marker from stored lat/lng
+- **E2E Tests**
+  - User creates listing → map appears on detail page
+  - Fallback map shown if geocoding fails
+- **Manual QA**
+  - Cross-browser rendering of MapLibre
+  - Mobile pinch/zoom and marker interaction
+  - Accessibility audit for map controls  
+
+### 🗺️ Map View QA
+
+- **Unit Tests**
+  - Role detection and mode selector logic
+  - Marker rendering by status
+- **Integration Tests**
+  - Property data → map marker pipeline
+  - Inquiry overlays and SLA status rendering
+- **E2E Tests**
+  - Multi-role user switches view modes
+  - Prospect sees only vacant listings
+  - Manager sees SLA overlays and ticket links  
 
 ### Reputation Mechanics QA
 

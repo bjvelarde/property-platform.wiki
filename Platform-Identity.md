@@ -8,13 +8,24 @@
 
 ### 🖼️ Logo Design
 
-The MiLogia logo features:
-- 🏠 A **house icon** at the center — grounding the brand in property and home  
-- 🧠 An **atomic/geometric orbit** — symbolizing intelligence, adaptability, and tech-forward design  
-- 🎨 Color contrast:  
-  - **“Mi” in red** — warmth, ownership, and personal connection  
-  - **“Logia” in white** — clarity, trust, and openness  
-- 🌌 Gradient background — suggesting depth, evolution, and global reach
+The MiLogia™ logo blends Eastern symbolism with expressive brushstroke aesthetics to evoke shelter, evolution, and emotional belonging.
+
+- **Central Character: 舍 (shè)**  
+  Represents “residence” or “lodge” — a place of rest, memory, and transition. It anchors MiLogia in the human experience of finding and shaping home.
+
+- **Red Brushstroke Circle with Arrow**  
+  Suggests motion, protection, and cyclical evolution. The arrow implies progress and transformation — a visual metaphor for the RATA™ framework, where users evolve through action.
+
+- **Typography**  
+  - “Mi” in red — warmth, ownership, and personal connection  
+  - “Logia” in white — clarity, openness, and architectural intelligence  
+  - Brushstroke style — expressive, human, and culturally adaptive
+
+- **Trademark Symbol (™)**  
+  Signals strategic intent and brand defensibility — MiLogia is not just a name, but a protected platform identity.
+
+- **Overall Composition**  
+  The logo feels handcrafted yet scalable, poetic yet precise — mirroring MiLogia’s mission to build globally adaptive, emotionally resonant property experiences.
 
 ---
 

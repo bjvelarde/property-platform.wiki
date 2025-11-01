@@ -1,96 +1,129 @@
 # Project Overview
 
-## 🏠 Property Management Platform
+## 🏠 MiLogia™ — My Lodge, Reimagined
 
-### Vision
-A revolutionary property management platform where users naturally acquire roles through platform usage rather than upfront decisions. Users start as prospects and organically become tenants, landlords, or both based on their actions. The platform is designed to scale beyond residential tenancy, with future support for commercial, hospitality, and mixed-use property management.
+**MiLogia™** is a globally adaptive property platform that transforms how users discover, manage, and engage with real estate. Built on the proprietary **RATA™ (Role Acquisition Through Action)** framework, users evolve into tenants, landlords, or multi-role participants through real-world actions — not selections.
 
-### Core Philosophy
-**Action-Based Role System** 🟡 FOUNDATION READY - Technical infrastructure complete, user journeys pending:
-- **Tenants** by signing leases ❌ NOT IMPLEMENTED
-- **Landlords** by listing properties ❌ NOT IMPLEMENTED  
-- **Multi-role users** by doing both ❌ NOT IMPLEMENTED
-- All while starting as **Prospects** exploring options ❌ NOT IMPLEMENTED
-
-### Key Differentiators
-
-- **AI-Powered Search Interface** 🆕  
-  Users describe what they want in natural language — “2-bedroom near Central with sea view” — and the AI returns matched listings. No filters, no dropdowns, just intuitive conversation.  
-  - 3 free AI queries/day  
-  - Optional ad unlock for more  
-  - Voice input planned for Phase 2
-- **Unified Dashboard**  
-  A single interface that adapts to the user’s current roles (Prospect, Tenant, Landlord, or both) without switching contexts.
-- **Natural Role Progression**  
-  Users become tenants by signing leases, landlords by listing properties — no upfront role selection.
-- **Service Marketplace**  
-  Property managers and agents are onboarded as service providers, not user roles — enabling monetization without cluttering UX.
-- **Progressive Permissions**  
-  Users retain all acquired capabilities as they evolve — no role downgrades or silos.
-- **Global-First Design**  
-  Built with localization from day one, supporting 6 languages and ready for RTL expansion.
-  While the MVP focuses on residential rentals, the platform architecture supports expansion into commercial units, hotel rooms, and mixed-use spaces — enabling broader adoption and enterprise partnerships.  
-
----  
-
-### 🧠 AI Search Experience (MVP)
-
-#### 🔍 Dual Search Modes
-The platform supports two search modes during MVP:
-
-| Mode | Description | Access |
-|------|-------------|--------|
-| **Traditional Search** | Filter-based search (location, price, bedrooms, etc.) | Default for all users |
-| **AI Search** | Natural language input interpreted by LangChain + OpenAI | Limited to 3–5 queries/day |
-
-#### 🧲 CTA Strategy
-To encourage AI adoption, the platform includes contextual prompts:
-
-- **Inline CTA**: “Want smarter results? Try our AI-powered search.”
-- **Empty State CTA**: “No matches found. Try AI search for better suggestions.”
-- **Search Bar Toggle**: Dual-mode search bar with “New” badge on AI tab
-- **AI Preview Snippet**: Show sample AI results based on current filters
-
-#### 💸 Monetization & Cost Control
-- **Free Tier**: 3–5 AI queries/day
-- **Ad Unlocks**: Watch rewarded video to unlock 2–3 additional queries
-- **Fallback Logic**: Suggest traditional search if quota is exceeded
-- **Caching**: Common queries cached to reduce API costs
-- **Tracking**: Supabase-based usage counters per user/session
-
-#### 📈 Business Impact
-- AI search offered as a premium experience layered over traditional search
-- CTA strategy drives engagement without forcing adoption
-- Ad unlock model offsets AI costs while maintaining accessibility
+Whether browsing listings, signing leases, or listing properties, MiLogia adapts dynamically to each user’s journey. The platform is designed to scale across residential, commercial, hospitality, and mixed-use verticals, with international readiness for migration corridors including Hong Kong, Mainland China, the UK, and Canada.
 
 ---
 
-### Why Property Managers Need This Platform
+### 🌟 Core Philosophy: RATA™
+**Role Acquisition Through Action** 🟡 FOUNDATION READY  
+Users acquire roles organically:
+- **Prospects** by default — browsing listings ❌ NOT IMPLEMENTED  
+- **Tenants** by signing leases ❌ NOT IMPLEMENTED  
+- **Landlords** by listing properties ❌ NOT IMPLEMENTED  
+- **Multi-role users** by doing both ❌ NOT IMPLEMENTED  
 
-**For Boutique Managers (50-200 properties):**
-- **Customer Acquisition**: Qualified leads from landlords actively seeking services
-- **Operational Efficiency**: Digital tools replacing manual processes (70% faster onboarding)
-- **Competitive Edge**: Level playing field against large agencies with bigger marketing budgets
-- **International Reach**: Access to overseas landlords through multi-language platform
-- **Issue Management Delegation**: Landlords can assign managers to handle tenant maintenance requests via in-app ticketing system — reducing friction and improving tenant satisfaction.
+This behavior-driven model eliminates decision paralysis, mirrors real-world progression, and unlocks dynamic platform capabilities.
 
+---
 
-**For Digital-First Agencies:**
-- **Modern Workflows**: Replace legacy systems with cloud-native platform
-- **Data-Driven Insights**: Portfolio analytics and market intelligence
-- **Talent Attraction**: Appeal to tech-savvy agents with modern tools
+### 🔑 Key Differentiators
 
-**Market Differentiation:**
-- **Full Management Ecosystem**: End-to-end property management tools, not just listings
-- **Service Marketplace**: Connect landlords with vetted professional services
-- **Direct Management Option**: Landlords can self-manage or hire managers
-- **AI-Powered Platform**: Natural language search and automated guidance
-- **Integrated Issue Resolution**: Tenants submit maintenance requests through a structured system; managers handle tickets on behalf of landlords, with full transparency and performance tracking.
+- **RATA™ Framework**  
+  Role acquisition through action — no dropdowns, no upfront decisions.
 
-**Competitive Positioning:**
-- Not competing with big agencies - Empowering small/medium managers to compete effectively
-- **Cost Advantage**: HK$2,000/month platform vs. HK$50,000+ monthly marketing budgets of large agencies
-- **Niche Focus**: Serving the 80% of landlords who want professional service without big agency commissions
+- **AI-Powered Search Interface**  
+  Users describe what they want in natural language — “2-bedroom near Central with sea view” — and MiLogia returns matched listings.  
+  - 3 free AI queries/day  
+  - Optional ad unlocks for more  
+  - Voice input planned for Phase 2
+
+- **Unified Dashboard**  
+  A single interface that adapts to the user’s current roles without switching contexts.
+
+- **Service Marketplace**  
+  Property managers and agents onboarded as service providers — enabling monetization without cluttering UX.
+
+- **Progressive Permissions**  
+  Users retain all acquired capabilities as they evolve — no role downgrades or silos.
+
+- **Global-First Design**  
+  Built with localization from day one, supporting 6 languages and ready for RTL expansion.
+
+- **Vertical Expansion Ready**  
+  Architecture supports commercial units, hotel rooms, and mixed-use spaces — enabling broader adoption and enterprise partnerships.
+
+---
+
+### 🧠 AI Search Experience (MVP)
+
+MiLogia™ uses natural language AI to simplify property discovery. Instead of filters and dropdowns, users describe what they want — and the platform returns matched listings instantly. This experience is multilingual, map-based, and role-aware, adapting to each user’s journey via the RATA™ framework.
+
+---
+
+#### 🔍 How It Works
+
+- Users enter queries like:  
+  > “2-bedroom near Central with sea view”  
+  > “Pet-friendly studio close to MTR”  
+  > “Commercial space in Kowloon with loading bay”
+
+- The system parses intent, location, and constraints using LangChain + OpenAI  
+- Results are displayed on a MapLibre-powered map view with geocoded pins  
+- Role-adaptive filters and actions appear based on user behavior (e.g., “Schedule Viewing” for prospects, “Manage Lease” for tenants)
+
+---
+
+#### 💰 Monetization Strategy
+
+- **3 Free AI Queries/Day**  
+  Every user gets 3 natural language searches per day
+
+- **Ad Unlocks for Extra Queries**  
+  Users can watch short ads to unlock additional queries — offsetting AI costs without subscriptions
+
+- **SaaS Tier for Managers**  
+  Property managers and agencies can subscribe for unlimited queries, dashboard access, and service routing tools
+
+---
+
+#### 🧠 Strategic Impact
+
+- Reduces onboarding friction  
+- Mirrors real-world behavior  
+- Enables monetization without paywalls  
+- Powers international expansion via multilingual, map-based UX
+
+---
+
+### 🧑‍💼 Why Property Managers Choose MiLogia™
+
+MiLogia™ empowers property managers with a scalable, multilingual, and service-first platform designed for operational clarity and international reach. Whether managing 50 units or 500, MiLogia adapts to your workflow and unlocks new revenue streams — all without the overhead of custom software or bloated CRMs.
+
+---
+
+#### 🔑 Key Benefits
+
+- **Unified Dashboard**  
+  Manage listings, leases, and service tickets from a single interface — no need to switch roles or logins.
+
+- **Service Marketplace Integration**  
+  Get discovered by landlords seeking professional management. Reputation scores and feedback loops drive visibility.
+
+- **Multilingual Tenant Experience**  
+  Support tenants in English, Chinese (Traditional/Simplified), Korean, Japanese, and Hindi — with more languages planned.
+
+- **International Expansion Tools**  
+  List properties in Hong Kong, UK, Canada, and Mainland China with localized UX and legal compliance checkpoints.
+
+- **Lean Monetization Model**  
+  Subscribe for unlimited AI queries, dashboard access, and service routing tools — no hidden fees or per-listing charges.
+
+- **Operational Resilience**  
+  Built on cloud-native infrastructure with modular components, audit-ready schemas, and scalable architecture.
+
+---
+
+#### 🎯 Ideal for:
+- Boutique managers with 50–200 units  
+- Agencies serving expats, migrants, or overseas landlords  
+- Managers seeking digital transformation without enterprise overhead  
+- Service providers looking to expand visibility and reputation
+
+---
 
 ### Legal Structure & Compliance
 

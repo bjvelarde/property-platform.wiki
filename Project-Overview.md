@@ -1,6 +1,6 @@
 # Project Overview
 
-## 🏠 Xeltr™ — My Lodge, Reimagined
+## 🏠 Xeltr™ — Your Shelter, Reimagined
 
 **Xeltr™** is a globally adaptive property platform that transforms how users discover, manage, and engage with real estate. Built on the proprietary **ARTA™ (Adaptive Role Through Action)** framework, users evolve into tenants, landlords, or multi-role participants through real-world actions — not selections.
 

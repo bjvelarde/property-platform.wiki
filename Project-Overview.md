@@ -1,15 +1,15 @@
 # Project Overview
 
-## 🏠 MiLogia™ — My Lodge, Reimagined
+## 🏠 Xeltr™ — My Lodge, Reimagined
 
-**MiLogia™** is a globally adaptive property platform that transforms how users discover, manage, and engage with real estate. Built on the proprietary **RATA™ (Role Acquisition Through Action)** framework, users evolve into tenants, landlords, or multi-role participants through real-world actions — not selections.
+**Xeltr™** is a globally adaptive property platform that transforms how users discover, manage, and engage with real estate. Built on the proprietary **ARTA™ (Adaptive Role Through Action)** framework, users evolve into tenants, landlords, or multi-role participants through real-world actions — not selections.
 
 Whether browsing listings, signing leases, or listing properties, MiLogia adapts dynamically to each user’s journey. The platform is designed to scale across residential, commercial, hospitality, and mixed-use verticals, with international readiness for migration corridors including Hong Kong, Mainland China, the UK, and Canada.
 
 ---
 
-### 🌟 Core Philosophy: RATA™
-**Role Acquisition Through Action** 🟡 FOUNDATION READY  
+### 🌟 Core Philosophy: ARTA™
+**Adaptive Role Through Action** 🟡 FOUNDATION READY  
 Users acquire roles organically:
 - **Prospects** by default — browsing listings ❌ NOT IMPLEMENTED  
 - **Tenants** by signing leases ❌ NOT IMPLEMENTED  
@@ -22,8 +22,8 @@ This behavior-driven model eliminates decision paralysis, mirrors real-world pro
 
 ### 🔑 Key Differentiators
 
-- **RATA™ Framework**  
-  Role acquisition through action — no dropdowns, no upfront decisions.
+- **ARTA™ Framework**  
+  Adaptive role through action — no dropdowns, no upfront decisions.
 
 - **AI-Powered Search Interface**  
   Users describe what they want in natural language — “2-bedroom near Central with sea view” — and MiLogia returns matched listings.  
@@ -50,7 +50,7 @@ This behavior-driven model eliminates decision paralysis, mirrors real-world pro
 
 ### 🧠 AI Search Experience (MVP)
 
-MiLogia™ uses natural language AI to simplify property discovery. Instead of filters and dropdowns, users describe what they want — and the platform returns matched listings instantly. This experience is multilingual, map-based, and role-aware, adapting to each user’s journey via the RATA™ framework.
+Xeltr™ uses natural language AI to simplify property discovery. Instead of filters and dropdowns, users describe what they want — and the platform returns matched listings instantly. This experience is multilingual, map-based, and role-aware, adapting to each user’s journey via the ARTA™ framework.
 
 ---
 
@@ -89,9 +89,9 @@ MiLogia™ uses natural language AI to simplify property discovery. Instead of f
 
 ---
 
-### 🧑‍💼 Why Property Managers Choose MiLogia™
+### 🧑‍💼 Why Property Managers Choose Xeltr™
 
-MiLogia™ empowers property managers with a scalable, multilingual, and service-first platform designed for operational clarity and international reach. Whether managing 50 units or 500, MiLogia adapts to your workflow and unlocks new revenue streams — all without the overhead of custom software or bloated CRMs.
+Xeltr™ empowers property managers with a scalable, multilingual, and service-first platform designed for operational clarity and international reach. Whether managing 50 units or 500, MiLogia adapts to your workflow and unlocks new revenue streams — all without the overhead of custom software or bloated CRMs.
 
 ---
 

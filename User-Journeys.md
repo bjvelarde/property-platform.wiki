@@ -115,7 +115,7 @@ To address the common hesitation tenants feel when reporting property issues —
 
 ## 🧭 Core User Journeys & Flows
 
-The platform supports dynamic user journeys based on role acquisition through action. Below are the core flows for each role, including future expansion into commercial and hospitality contexts.
+The platform supports dynamic user journeys based on adaptive role through action. Below are the core flows for each role, including future expansion into commercial and hospitality contexts.
 
 ---
 
